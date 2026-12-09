@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clock+</string>
+    <string name="tab_alarm">Sveglia</string>
+    <string name="tab_world">Fusi orari</string>
+    <string name="tab_stopwatch">Cronometro</string>
+    <string name="tab_timer">Timer</string>
+
+    <string name="widget_digital_name">Orologio digitale (stack 2×1)</string>
+    <string name="widget_alarm_name">Sveglia (widget)</string>
+    <string name="widget_dual_name">Doppio orologio</string>
+    <string name="widget_analog_name">Orologio analogico</string>
+
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_save">Salva</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_create">Crea</string>
+    <string name="action_dismiss">Ignora</string>
+    <string name="action_snooze">Posticipa</string>
+    <string name="action_hide">Nascondi</string>
+    <string name="action_stop">Ferma</string>
+    <string name="action_pause">Pausa</string>
+    <string name="action_resume">Riprendi</string>
+    <string name="action_reset">Azzera</string>
+    <string name="action_start">Avvia</string>
+    <string name="action_menu">Menu</string>
+
+    <string name="menu_language">Lingua / Language</string>
+    <string name="lang_dialog_title">Lingua dell\'app</string>
+    <string name="lang_system">Predefinita di sistema</string>
+
+    <string name="alarm_back_desc">Torna alle sveglie</string>
+    <string name="alarm_header_default">Sveglia</string>
+    <string name="alarm_add_desc">Aggiungi sveglia</string>
+    <string name="alarm_scroll_top">Su</string>
+    <string name="group_whole">Intero gruppo</string>
+    <string name="group_sample">Gruppo 1</string>
+    <string name="group_open_tile">Apri ›</string>
+
+    <string name="banner_title">Raggruppa sveglie simili</string>
+    <string name="banner_desc">Crea un gruppo per attivare o disattivare più sveglie insieme. Nessun limite (1000+).</string>
+    <string name="banner_create_group">Crea gruppo</string>
+
+    <string name="sel_count">Selezionate: %1$d</string>
+    <string name="sel_count_initial">Selezionate: 0</string>
+    <string name="sel_select_all">Seleziona tutto</string>
+    <string name="sel_deselect_all">Deseleziona tutto</string>
+    <string name="sel_toggle">On/Off</string>
+    <string name="sel_add_to_group">Aggiungi al gruppo</string>
+
+    <string name="alarms_empty_title">Nessuna sveglia</string>
+    <string name="alarms_empty_sub">Tocca + o +10 per creare sveglie,\no impostale dalla CLI in un secondo</string>
+    <string name="group_empty_title">Gruppo vuoto</string>
+    <string name="group_empty_sub">Tocca + o +10 per aggiungere sveglie a \"%1$s\"</string>
+    <string name="alarms_all_off_initial">Tutte le sveglie sono spente</string>
+    <string name="alarms_all_off_total">Tutte spente • Totale: %1$d</string>
+    <string name="alarms_none_active">Nessuna sveglia attiva</string>
+    <string name="group_no_alarms">Nessuna sveglia nel gruppo</string>
+    <string name="group_all_off_total">Tutte spente • Nel gruppo: %1$d</string>
+    <string name="group_enabled_of_with_next">%1$d su %2$d attive • %3$s</string>
+    <string name="group_enabled_of">%1$d su %2$d attive</string>
+    <string name="group_section_prefix">Gruppo: %1$s</string>
+    <string name="badge_folder">♪ Cartella</string>
+
+    <string name="menu_group_enable_all">Attiva tutte nel gruppo</string>
+    <string name="menu_group_disable_all">Disattiva tutte nel gruppo</string>
+    <string name="menu_group_add_series">Aggiungi serie (+10) al gruppo</string>
+    <string name="menu_select_alarms">Seleziona sveglie</string>
+    <string name="menu_group_rename">Rinomina gruppo</string>
+    <string name="menu_group_delete_only">Elimina solo il gruppo</string>
+    <string name="menu_group_delete_with_alarms">Elimina gruppo e tutte le sveglie</string>
+
+    <string name="menu_create_group">Crea gruppo</string>
+    <string name="menu_add_series">Aggiungi serie (+10 sveglie)</string>
+    <string name="menu_enable_all">Attiva tutte</string>
+    <string name="menu_disable_all">Disattiva tutte</string>
+    <string name="menu_widget_appearance">Aspetto widget</string>
+    <string name="menu_permissions">Permessi (Esatte / Overlay / Live)</string>
+    <string name="menu_bridge_status">Stato controllo headless CLI</string>
+
+    <string name="dialog_create_group_title">Crea gruppo</string>
+    <string name="dialog_group_default_name">Gruppo %1$d</string>
+    <string name="dialog_pick_group_title">Gruppo</string>
+    <string name="group_none">Nessuno</string>
+    <string name="group_opt_new_alarm">Nuova sveglia</string>
+    <string name="group_opt_rename">Rinomina</string>
+    <string name="group_opt_delete_only">Elimina solo gruppo</string>
+    <string name="group_opt_delete_both">Elimina gruppo e sveglie</string>
+    <string name="dialog_rename_group_title">Nuovo nome</string>
+
+    <string name="active_alarm_title">Sveglia attiva</string>
+    <string name="active_alarm_msg_default">Una sveglia è attualmente attiva</string>
+
+    <string name="perms_title">Permessi di sistema</string>
+    <string name="perm_tap_allow">Tocca per consentire</string>
+    <string name="perm_exact_alarms">Sveglie esatte: %1$s</string>
+    <string name="perm_fullscreen">Schermata di blocco (FullScreen): %1$s</string>
+    <string name="perm_overlay">Sovrapposizione (per SimpMusic): %1$s</string>
+    <string name="perm_live_updates">Notifiche Live accanto all\'ora: %1$s%2$s</string>
+    <string name="perm_fmt_ok">" (formato OK)"</string>
+    <string name="perm_fmt_rejected">" (formato rifiutato)"</string>
+    <string name="perm_now_bar">Samsung Now Bar (Opzioni sviluppatore)</string>
+    <string name="perm_dev_toast">In basso → \"Altro\" → \"Notifiche live per tutte le app\"</string>
+    <string name="live_prompt_title">Notifiche Live accanto all\'ora</string>
+    <string name="live_prompt_msg">Per mostrare il timer nella barra di stato, controlla il permesso Notifiche Live e l\'interruttore nelle Opzioni sviluppatore.</string>
+    <string name="live_prompt_later">Più tardi</string>
+    <string name="live_prompt_settings">Impostazioni</string>
+
+    <string name="bridge_info_title">Clock+ • Controllo CLI</string>
+    <string name="bridge_info_msg">Pacchetto: %1$s\nSveglie nel DB: %2$d (illimitate)\nGruppi nel DB: %3$d (illimitati)\n\nLa CLI sclock in Termux controlla sveglie, gruppi e serie direttamente senza automazione UI.</string>
+
+    <string name="batch_title">Aggiungi serie di sveglie</string>
+    <string name="batch_start_from">A partire dalle:</string>
+    <string name="batch_count">Quantità:</string>
+    <string name="batch_interval">Intervallo (minuti):</string>
+    <string name="batch_label_hint">Etichetta (opzionale)</string>
+    <string name="batch_group_label">Gruppo:</string>
+    <string name="batch_group_auto">+ Crea nuovo gruppo (auto)</string>
+    <string name="batch_sound_label">Suono:</string>
+    <string name="batch_sound_default">Suoneria predefinita</string>
+    <string name="batch_sound_simp">SimpMusic (Hip-Hop/Trap)</string>
+    <string name="batch_sound_folder">Cartella musicale (volume sveglia)</string>
+    <string name="batch_auto_group_name">Serie %1$02d:%2$02d</string>
+    <string name="batch_added_toast">Sveglie aggiunte: %1$d</string>
+    <string name="chip_plus_min">+%1$dm</string>
+
+    <string name="world_local_time">Ora locale</string>
+    <string name="world_add_city">Aggiungi città</string>
+    <string name="world_converter">Convertitore orario</string>
+    <string name="world_converter_title">Convertitore fusi orari</string>
+    <string name="world_search_hint">Cerca città...</string>
+    <string name="world_delete_city_msg">Rimuovere la città dalla lista?</string>
+    <string name="world_local_tz">Fuso orario locale</string>
+    <string name="world_hours_ahead">%1$s h avanti</string>
+    <string name="world_hours_behind">%1$s h indietro</string>
+    <string name="world_sample_city">Roma</string>
+    <string name="world_sample_diff">1 h avanti</string>
+
+    <string name="sw_lap">Giro</string>
+    <string name="sw_laps_count">Giri: %1$d</string>
+    <string name="sw_running">In corso</string>
+    <string name="sw_paused_prefix">In pausa • %1$s</string>
+    <string name="sw_metric_label">Tempo</string>
+
+    <string name="timer_new">Nuovo timer</string>
+    <string name="timer_name_hint">Nome (opzionale)</string>
+    <string name="timer_to_presets">Salva preset</string>
+    <string name="timer_launch">Avvia</string>
+    <string name="timer_default_name">Timer %1$d</string>
+    <string name="timer_all_timers">← Tutti i timer</string>
+    <string name="timer_all_timers_count">← Tutti i timer (%1$d)</string>
+    <string name="timer_stop_all">Ferma tutti</string>
+    <string name="timer_add_another">+ Altro timer</string>
+    <string name="timer_done_suffix">%1$s • Finito!</string>
+    <string name="timer_finished_title">Timer scaduto!</string>
+    <string name="timer_finished_body">Tocca Ferma o aggiungi +1:00</string>
+    <string name="timer_done_short">Finito!</string>
+    <string name="timer_timers_count">Timer (%1$d)</string>
+    <string name="timer_timers_paused_count">Timer in pausa (%1$d)</string>
+    <string name="timer_active_count_until">Attivi: %1$d • Fino alle %2$s</string>
+    <string name="timer_ends_at">Scade alle %1$s</string>
+    <string name="timer_remaining_metric">Rimanente</string>
+    <string name="timer_paused_metric">In pausa</string>
+    <string name="timer_plus_1m_short">+1m</string>
+    <string name="timer_delete_desc">Elimina timer</string>
+    <string name="timer_channel_name">Timer e Cronometro (Live)</string>
+    <string name="unit_h_short">h</string>
+    <string name="unit_m_short">min</string>
+    <string name="unit_s_short">s</string>
+
+    <string name="edit_select_date">Seleziona data</string>
+    <string name="edit_label_hint">Nome sveglia</string>
+    <string name="edit_sound">Suono</string>
+    <string name="edit_vibration">Vibrazione</string>
+    <string name="edit_snooze">Posticipa</string>
+    <string name="edit_groups">Gruppi sveglie</string>
+    <string name="edit_bg_style">Sfondo avviso</string>
+    <string name="edit_delete_alarm">Elimina sveglia</string>
+    <string name="edit_create_group">+ Crea nuovo gruppo</string>
+    <string name="repeat_prefix">Ripeti: %1$s</string>
+    <string name="date_today_prefix">"Oggi - "</string>
+    <string name="date_tomorrow_prefix">"Domani - "</string>
+    <string name="sound_plus_voice">" + Voce"</string>
+    <string name="sound_local_folder_default">Cartella musicale (casuale)</string>
+    <string name="sound_local_folder_short">Cartella musicale</string>
+    <string name="bg_aurora">Aurora (One UI)</string>
+    <string name="bg_midnight">Mezzanotte</string>
+    <string name="bg_sunset">Tramonto</string>
+    <string name="bg_ocean">Oceano</string>
+
+    <string name="ring_open_simpmusic">Apri brano in SimpMusic</string>
+    <string name="ring_local_random_info">♪ Brano casuale dalla cartella</string>
+    <string name="ring_snooze_btn">Posticipa (%1$d min)</string>
+
+    <string name="sound_title">Suono sveglia</string>
+    <string name="switch_on">Attivo</string>
+    <string name="sound_tts_title">Annuncio vocale</string>
+    <string name="sound_tts_desc">Pronuncia ora e nome della sveglia sopra la musica</string>
+    <string name="sound_local_title">Cartella musicale sul telefono</string>
+    <string name="sound_local_sub_default">Brano casuale • Volume sveglia</string>
+    <string name="sound_local_sub_folder">%1$s • Volume sveglia</string>
+    <string name="sound_local_sub_music">Brano casuale da Music/Download • Volume sveglia</string>
+    <string name="sound_folder_btn">Cartella</string>
+    <string name="sound_local_note">Riproduce un brano casuale dalla cartella (o Music/Download) al volume sveglia, offline, con schermo Ignora/Posticipa.</string>
+    <string name="sound_simp_title">SimpMusic (brano casuale per genere)</string>
+    <string name="sound_test_btn">Test</string>
+    <string name="sound_simp_note">Avvia subito SimpMusic al volume sveglia. Se metti in pausa la musica senza spegnere la sveglia parte il tono di riserva.</string>
+    <string name="sound_ringtone_title">Suoneria</string>
+    <string name="sound_ringtone_sub_default">Scegli suoneria o file</string>
+    <string name="sound_file_btn">File</string>
+    <string name="sound_volume_title">Volume sveglia</string>
+    <string name="sound_gradual">Aumenta volume gradualmente</string>
+    <string name="sound_fetching_artist">Cerco un brano dell\'artista...</string>
+    <string name="sound_simp_open_err">Impossibile aprire SimpMusic</string>
+    <string name="sound_custom_artists_opt">Artisti / stile personalizzati (separati da virgola)...</string>
+    <string name="sound_custom_url_opt">Link personalizzato YouTube Music / SimpMusic...</string>
+    <string name="sound_genre_picker_title">Genere per SimpMusic</string>
+    <string name="sound_custom_artists_dialog_title">Artisti per selezione casuale</string>
+    <string name="sound_custom_url_dialog_title">Link brano / playlist</string>
+    <string name="sound_custom_url_label">Link personalizzato</string>
+    <string name="sound_ringtone_picker_title">Suoneria sveglia</string>
+    <string name="sound_ringtone_default_name">Suoneria</string>
+    <string name="sound_audio_file_default">File audio</string>
+
+    <string name="snooze_interval_header">Intervallo</string>
+    <string name="snooze_min_5">5 minuti</string>
+    <string name="snooze_min_10">10 minuti</string>
+    <string name="snooze_min_15">15 minuti</string>
+    <string name="snooze_min_30">30 minuti</string>
+    <string name="snooze_custom">Personalizzato</string>
+    <string name="snooze_custom_val">Personalizzato (%1$d min)</string>
+    <string name="snooze_custom_dialog_title">Intervallo personalizzato (minuti)</string>
+    <string name="snooze_repeat_header">Ripeti</string>
+    <string name="snooze_rep_3">3 volte</string>
+    <string name="snooze_rep_5">5 volte</string>
+    <string name="snooze_rep_inf">Sempre</string>
+    <string name="snooze_summary">%1$d min, %2$s</string>
+    <string name="snooze_rep_forever_short">sempre</string>
+    <string name="snooze_rep_3_short">3 volte</string>
+    <string name="snooze_rep_n_short">%1$d volte</string>
+
+    <string name="sleep_title">Sonno ottimale</string>
+    <string name="sleep_subtitle">cicli da 90 min</string>
+    <string name="sleep_fall_asleep">Addorment.: %1$dm</string>
+    <string name="sleep_selected_status">Scelto: %1$02d:%2$02d • %3$s (%4$s di sonno + %5$dm per addormentarsi)</string>
+    <string name="sleep_cycle_one">1 ciclo</string>
+    <string name="sleep_cycle_few">%1$d cicli</string>
+    <string name="sleep_cycle_many">%1$d cicli</string>
+    <string name="sleep_dur_h">%1$dh</string>
+    <string name="sleep_dur_hm">%1$dh %2$dm</string>
+
+    <string name="countdown_less_than_min">Meno di un minuto</string>
+    <string name="countdown_prefix">"Sveglia tra "</string>
+    <string name="unit_day_short">g</string>
+    <string name="unit_hour_short">h</string>
+    <string name="unit_min_short">min</string>
+    <string name="snoozed_until">Posticipata alle %1$02d:%2$02d</string>
+    <string name="repeat_everyday">Ogni giorno</string>
+    <string name="repeat_weekdays">Giorni feriali</string>
+    <string name="repeat_weekends">Fine settimana</string>
+
+    <string-array name="weekday_letters">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>G</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="weekday_short">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mer</item>
+        <item>Gio</item>
+        <item>Ven</item>
+        <item>Sab</item>
+        <item>Dom</item>
+    </string-array>
+
+    <string name="alarm_notif_backup">Tono di riserva • Tocca Ignora</string>
+    <string name="alarm_notif_simp">Sveglia SimpMusic • Ignora / Posticipa</string>
+    <string name="alarm_notif_tap">Tocca per ignorare o posticipare</string>
+    <string name="alarm_notif_snooze_min">Posticipa %1$dm</string>
+    <string name="alarm_channel_name">Sveglie</string>
+    <string name="tts_time_announcement">Sono le %1$d e %2$d.</string>
+
+    <string name="widget_config_title">Impostazioni widget</string>
+    <string name="widget_bg_color">Colore sfondo</string>
+    <string name="widget_theme_dark">Scuro</string>
+    <string name="widget_theme_light">Chiaro</string>
+    <string name="widget_opacity">Opacità sfondo</string>
+    <string name="widget_opacity_pct">Opacità sfondo: %1$d%% (0%% = trasparente)</string>
+    <string name="widget_show_date">Mostra data</string>
+    <string name="widget_show_date_widget">Mostra data sul widget</string>
+    <string name="widget_show_next_alarm">Mostra prossima sveglia</string>
+    <string name="widget_appearance_dialog_title">Aspetto widget</string>
+    <string name="widget_apply_all">Applica a tutti</string>
+    <string name="widget_updated_toast">Widget aggiornati</string>
+    <string name="widget_no_alarms">Nessuna sveglia</string>
+    <string name="widget_tap_add">Tocca + nell\'app</string>
+    <string name="widget_open">APRI</string>
+    <string name="widget_on">ON</string>
+    <string name="widget_off">OFF</string>
+    <string name="widget_dual_local_sample">Locale</string>
+    <string name="widget_dual_second_sample">New York</string>
+
+    <string name="genre_hiphop">Hip-Hop / Trap (Carti, Platina, Thug...)</string>
+    <string name="genre_lofi">Lo-Fi / Rilassante</string>
+    <string name="genre_pop">Pop / Energica</string>
+    <string name="genre_electronic">Elettronica / EDM</string>
+    <string name="genre_phonk">Phonk / Carica</string>
+    <string name="genre_rock">Rock / Alternativa</string>
+    <string name="genre_jazz">Jazz / Lounge</string>
+    <string name="genre_classical">Classica / Piano</string>
+    <string name="genre_random">Qualsiasi genere casuale</string>
+    <string name="genre_custom_prefix">Artisti: %1$s</string>
+</resources>

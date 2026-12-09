@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- One UI 8.5 Dark Clock Palette -->
+    <color name="bg_root">#08090D</color>
+    <color name="bg_gradient_top">#141724</color>
+    <color name="surface_card">#1D1E24</color>
+    <color name="surface_card_elevated">#252730</color>
+    <color name="surface_card_stroke">#2E303A</color>
+    <color name="surface_nav_pill">#EB22242C</color>
+    <color name="surface_nav_active">#3A3D49</color>
+
+    <color name="primary_indigo">#6373FA</color>
+    <color name="primary_indigo_pressed">#4E5EE0</color>
+    <color name="primary_tonal">#2A2E45</color>
+    <color name="sunday_red">#FF6B6B</color>
+    <color name="saturday_blue">#6C8CFF</color>
+
+    <color name="text_primary">#F5F6FA</color>
+    <color name="text_secondary">#99A0B0</color>
+    <color name="text_disabled">#6A7080</color>
+    <color name="divider">#2C2E38</color>
+
+    <color name="switch_track_off">#4A4D59</color>
+    <color name="switch_track_on">#6373FA</color>
+    <color name="switch_thumb">#FFFFFF</color>
+
+    <!-- Widget default translucent pill colors matching Samsung Calendar stack -->
+    <color name="widget_bg_dark">#A61C1D24</color>
+    <color name="widget_bg_light">#B8F4F5FA</color>
+</resources>

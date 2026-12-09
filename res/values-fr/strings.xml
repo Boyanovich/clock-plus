@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clock+</string>
+    <string name="tab_alarm">Alarme</string>
+    <string name="tab_world">Horloge mondiale</string>
+    <string name="tab_stopwatch">Chronomètre</string>
+    <string name="tab_timer">Minuteur</string>
+
+    <string name="widget_digital_name">Horloge numérique (pile 2×1)</string>
+    <string name="widget_alarm_name">Alarme (widget)</string>
+    <string name="widget_dual_name">Double horloge</string>
+    <string name="widget_analog_name">Horloge analogique</string>
+
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_back">Retour</string>
+    <string name="action_create">Créer</string>
+    <string name="action_dismiss">Arrêter</string>
+    <string name="action_snooze">Répéter</string>
+    <string name="action_hide">Masquer</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Reprendre</string>
+    <string name="action_reset">Réinitialiser</string>
+    <string name="action_start">Démarrer</string>
+    <string name="action_menu">Menu</string>
+
+    <string name="menu_language">Langue / Language</string>
+    <string name="lang_dialog_title">Langue de l\'app</string>
+    <string name="lang_system">Système par défaut</string>
+
+    <string name="alarm_back_desc">Retour aux alarmes</string>
+    <string name="alarm_header_default">Alarme</string>
+    <string name="alarm_add_desc">Ajouter une alarme</string>
+    <string name="alarm_scroll_top">Haut</string>
+    <string name="group_whole">Tout le groupe</string>
+    <string name="group_sample">Groupe 1</string>
+    <string name="group_open_tile">Ouvrir ›</string>
+
+    <string name="banner_title">Grouper les alarmes similaires</string>
+    <string name="banner_desc">Créez un groupe pour activer ou désactiver plusieurs alarmes d\'un coup. Sans limite (1000+).</string>
+    <string name="banner_create_group">Créer un groupe</string>
+
+    <string name="sel_count">Sélectionnées : %1$d</string>
+    <string name="sel_count_initial">Sélectionnées : 0</string>
+    <string name="sel_select_all">Tout sélectionner</string>
+    <string name="sel_deselect_all">Tout désélectionner</string>
+    <string name="sel_toggle">Act./Dés.</string>
+    <string name="sel_add_to_group">Ajouter au groupe</string>
+
+    <string name="alarms_empty_title">Aucune alarme</string>
+    <string name="alarms_empty_sub">Appuyez sur + ou +10 pour créer des alarmes,\nou utilisez le CLI en une seconde</string>
+    <string name="group_empty_title">Groupe vide</string>
+    <string name="group_empty_sub">Appuyez sur + ou +10 pour ajouter des alarmes à « %1$s »</string>
+    <string name="alarms_all_off_initial">Toutes les alarmes sont désactivées</string>
+    <string name="alarms_all_off_total">Toutes désactivées • Total : %1$d</string>
+    <string name="alarms_none_active">Aucune alarme active</string>
+    <string name="group_no_alarms">Aucune alarme dans le groupe</string>
+    <string name="group_all_off_total">Toutes désactivées • Groupe : %1$d</string>
+    <string name="group_enabled_of_with_next">%1$d sur %2$d activées • %3$s</string>
+    <string name="group_enabled_of">%1$d sur %2$d activées</string>
+    <string name="group_section_prefix">Groupe : %1$s</string>
+    <string name="badge_folder">♪ Dossier</string>
+
+    <string name="menu_group_enable_all">Tout activer dans le groupe</string>
+    <string name="menu_group_disable_all">Tout désactiver dans le groupe</string>
+    <string name="menu_group_add_series">Ajouter série (+10) au groupe</string>
+    <string name="menu_select_alarms">Sélectionner des alarmes</string>
+    <string name="menu_group_rename">Renommer le groupe</string>
+    <string name="menu_group_delete_only">Supprimer uniquement le groupe</string>
+    <string name="menu_group_delete_with_alarms">Supprimer le groupe et les alarmes</string>
+
+    <string name="menu_create_group">Créer un groupe</string>
+    <string name="menu_add_series">Ajouter une série (+10 alarmes)</string>
+    <string name="menu_enable_all">Tout activer</string>
+    <string name="menu_disable_all">Tout désactiver</string>
+    <string name="menu_widget_appearance">Apparence des widgets</string>
+    <string name="menu_permissions">Permissions (Exactes / Superposition / Live)</string>
+    <string name="menu_bridge_status">Statut du contrôle CLI</string>
+
+    <string name="dialog_create_group_title">Créer un groupe</string>
+    <string name="dialog_group_default_name">Groupe %1$d</string>
+    <string name="dialog_pick_group_title">Groupe</string>
+    <string name="group_none">Aucun</string>
+    <string name="group_opt_new_alarm">Nouvelle alarme</string>
+    <string name="group_opt_rename">Renommer</string>
+    <string name="group_opt_delete_only">Supprimer le groupe</string>
+    <string name="group_opt_delete_both">Supprimer groupe et alarmes</string>
+    <string name="dialog_rename_group_title">Nouveau nom</string>
+
+    <string name="active_alarm_title">Alarme active</string>
+    <string name="active_alarm_msg_default">Une alarme est actuellement active</string>
+
+    <string name="perms_title">Permissions système</string>
+    <string name="perm_tap_allow">Appuyez pour autoriser</string>
+    <string name="perm_exact_alarms">Alarmes exactes : %1$s</string>
+    <string name="perm_fullscreen">Écran verrouillé (FullScreen) : %1$s</string>
+    <string name="perm_overlay">Superposition (pour SimpMusic) : %1$s</string>
+    <string name="perm_live_updates">Notifications Live près de l\'heure : %1$s%2$s</string>
+    <string name="perm_fmt_ok">" (format OK)"</string>
+    <string name="perm_fmt_rejected">" (format refusé)"</string>
+    <string name="perm_now_bar">Samsung Now Bar (Options développeur)</string>
+    <string name="perm_dev_toast">En bas → \"Plus\" → \"Notifications live pour toutes les applis\"</string>
+    <string name="live_prompt_title">Notifications Live près de l\'heure</string>
+    <string name="live_prompt_msg">Pour afficher le minuteur dans la barre d\'état, vérifiez la permission Notifications Live et l\'option développeur.</string>
+    <string name="live_prompt_later">Plus tard</string>
+    <string name="live_prompt_settings">Paramètres</string>
+
+    <string name="bridge_info_title">Clock+ • Contrôle CLI</string>
+    <string name="bridge_info_msg">Paquet : %1$s\nAlarmes en base : %2$d (illimité)\nGroupes en base : %3$d (illimité)\n\nLe CLI sclock dans Termux gère les alarmes, groupes et séries directement sans automatisation d\'écran.</string>
+
+    <string name="batch_title">Ajouter une série d\'alarmes</string>
+    <string name="batch_start_from">À partir de :</string>
+    <string name="batch_count">Nombre :</string>
+    <string name="batch_interval">Intervalle (minutes) :</string>
+    <string name="batch_label_hint">Libellé (facultatif)</string>
+    <string name="batch_group_label">Groupe :</string>
+    <string name="batch_group_auto">+ Nouveau groupe (auto)</string>
+    <string name="batch_sound_label">Son :</string>
+    <string name="batch_sound_default">Sonnerie par défaut</string>
+    <string name="batch_sound_simp">SimpMusic (Hip-Hop/Trap)</string>
+    <string name="batch_sound_folder">Dossier musical (volume alarme)</string>
+    <string name="batch_auto_group_name">Série %1$02d:%2$02d</string>
+    <string name="batch_added_toast">Alarmes ajoutées : %1$d</string>
+    <string name="chip_plus_min">+%1$dm</string>
+
+    <string name="world_local_time">Heure locale</string>
+    <string name="world_add_city">Ajouter une ville</string>
+    <string name="world_converter">Convertisseur d\'heure</string>
+    <string name="world_converter_title">Convertisseur de fuseaux horaires</string>
+    <string name="world_search_hint">Rechercher une ville...</string>
+    <string name="world_delete_city_msg">Supprimer la ville de la liste ?</string>
+    <string name="world_local_tz">Fuseau horaire local</string>
+    <string name="world_hours_ahead">+%1$s h</string>
+    <string name="world_hours_behind">-%1$s h</string>
+    <string name="world_sample_city">Paris</string>
+    <string name="world_sample_diff">+1 h</string>
+
+    <string name="sw_lap">Tour</string>
+    <string name="sw_laps_count">Tours : %1$d</string>
+    <string name="sw_running">En cours</string>
+    <string name="sw_paused_prefix">En pause • %1$s</string>
+    <string name="sw_metric_label">Temps</string>
+
+    <string name="timer_new">Nouveau minuteur</string>
+    <string name="timer_name_hint">Nom (facultatif)</string>
+    <string name="timer_to_presets">Enregistrer</string>
+    <string name="timer_launch">Démarrer</string>
+    <string name="timer_default_name">Minuteur %1$d</string>
+    <string name="timer_all_timers">← Tous les minuteurs</string>
+    <string name="timer_all_timers_count">← Tous (%1$d)</string>
+    <string name="timer_stop_all">Tout arrêter</string>
+    <string name="timer_add_another">+ Ajouter</string>
+    <string name="timer_done_suffix">%1$s • Terminé !</string>
+    <string name="timer_finished_title">Minuteur terminé !</string>
+    <string name="timer_finished_body">Appuyez sur Arrêter ou +1:00</string>
+    <string name="timer_done_short">Terminé !</string>
+    <string name="timer_timers_count">Minuteurs (%1$d)</string>
+    <string name="timer_timers_paused_count">En pause (%1$d)</string>
+    <string name="timer_active_count_until">Actifs : %1$d • Jusqu\'à %2$s</string>
+    <string name="timer_ends_at">Fin à %1$s</string>
+    <string name="timer_remaining_metric">Restant</string>
+    <string name="timer_paused_metric">En pause</string>
+    <string name="timer_plus_1m_short">+1m</string>
+    <string name="timer_delete_desc">Supprimer le minuteur</string>
+    <string name="timer_channel_name">Minuteur &amp; Chronomètre (Live)</string>
+    <string name="unit_h_short">h</string>
+    <string name="unit_m_short">min</string>
+    <string name="unit_s_short">s</string>
+
+    <string name="edit_select_date">Choisir la date</string>
+    <string name="edit_label_hint">Nom de l\'alarme</string>
+    <string name="edit_sound">Son</string>
+    <string name="edit_vibration">Vibration</string>
+    <string name="edit_snooze">Répétition</string>
+    <string name="edit_groups">Groupes d\'alarmes</string>
+    <string name="edit_bg_style">Fond d\'alerte</string>
+    <string name="edit_delete_alarm">Supprimer l\'alarme</string>
+    <string name="edit_create_group">+ Créer un groupe</string>
+    <string name="repeat_prefix">Répétition : %1$s</string>
+    <string name="date_today_prefix">"Aujourd\'hui - "</string>
+    <string name="date_tomorrow_prefix">"Demain - "</string>
+    <string name="sound_plus_voice">" + Voix"</string>
+    <string name="sound_local_folder_default">Dossier musical (aléatoire)</string>
+    <string name="sound_local_folder_short">Dossier musical</string>
+    <string name="bg_aurora">Aurore (One UI)</string>
+    <string name="bg_midnight">Minuit</string>
+    <string name="bg_sunset">Coucher de soleil</string>
+    <string name="bg_ocean">Océan</string>
+
+    <string name="ring_open_simpmusic">Ouvrir dans SimpMusic</string>
+    <string name="ring_local_random_info">♪ Piste aléatoire du dossier</string>
+    <string name="ring_snooze_btn">Répéter (%1$d min)</string>
+
+    <string name="sound_title">Son de l\'alarme</string>
+    <string name="switch_on">Activé</string>
+    <string name="sound_tts_title">Annonce vocale</string>
+    <string name="sound_tts_desc">Annonce l\'heure et le nom de l\'alarme sur la musique</string>
+    <string name="sound_local_title">Dossier musical sur le téléphone</string>
+    <string name="sound_local_sub_default">Piste aléatoire • Volume alarme</string>
+    <string name="sound_local_sub_folder">%1$s • Volume alarme</string>
+    <string name="sound_local_sub_music">Piste aléatoire de Music/Download • Volume alarme</string>
+    <string name="sound_folder_btn">Dossier</string>
+    <string name="sound_local_note">Lit un morceau aléatoire du dossier (ou Music/Download) au volume d\'alarme, hors ligne.</string>
+    <string name="sound_simp_title">SimpMusic (piste aléatoire par genre)</string>
+    <string name="sound_test_btn">Tester</string>
+    <string name="sound_simp_note">Lance SimpMusic au volume d\'alarme. Si la musique est mise en pause sans arrêter l\'alarme, une sonnerie de secours se déclenche.</string>
+    <string name="sound_ringtone_title">Sonnerie</string>
+    <string name="sound_ringtone_sub_default">Choisir sonnerie ou fichier</string>
+    <string name="sound_file_btn">Fichier</string>
+    <string name="sound_volume_title">Volume de l\'alarme</string>
+    <string name="sound_gradual">Augmenter le volume progressivement</string>
+    <string name="sound_fetching_artist">Recherche d\'un titre...</string>
+    <string name="sound_simp_open_err">Impossible d\'ouvrir SimpMusic</string>
+    <string name="sound_custom_artists_opt">Artistes / style perso (séparés par des virgules)...</string>
+    <string name="sound_custom_url_opt">Lien personnalisé YouTube Music / SimpMusic...</string>
+    <string name="sound_genre_picker_title">Genre pour SimpMusic</string>
+    <string name="sound_custom_artists_dialog_title">Artistes pour sélection aléatoire</string>
+    <string name="sound_custom_url_dialog_title">Lien titre / playlist</string>
+    <string name="sound_custom_url_label">Lien personnalisé</string>
+    <string name="sound_ringtone_picker_title">Sonnerie d\'alarme</string>
+    <string name="sound_ringtone_default_name">Sonnerie</string>
+    <string name="sound_audio_file_default">Fichier audio</string>
+
+    <string name="snooze_interval_header">Intervalle</string>
+    <string name="snooze_min_5">5 minutes</string>
+    <string name="snooze_min_10">10 minutes</string>
+    <string name="snooze_min_15">15 minutes</string>
+    <string name="snooze_min_30">30 minutes</string>
+    <string name="snooze_custom">Personnalisé</string>
+    <string name="snooze_custom_val">Personnalisé (%1$d min)</string>
+    <string name="snooze_custom_dialog_title">Intervalle personnalisé (minutes)</string>
+    <string name="snooze_repeat_header">Répéter</string>
+    <string name="snooze_rep_3">3 fois</string>
+    <string name="snooze_rep_5">5 fois</string>
+    <string name="snooze_rep_inf">Toujours</string>
+    <string name="snooze_summary">%1$d min, %2$s</string>
+    <string name="snooze_rep_forever_short">toujours</string>
+    <string name="snooze_rep_3_short">3 fois</string>
+    <string name="snooze_rep_n_short">%1$d fois</string>
+
+    <string name="sleep_title">Sommeil optimal</string>
+    <string name="sleep_subtitle">cycles de 90 min</string>
+    <string name="sleep_fall_asleep">Endorm. : %1$dm</string>
+    <string name="sleep_selected_status">Choisi : %1$02d:%2$02d • %3$s (%4$s de sommeil + %5$dm pour s\'endormir)</string>
+    <string name="sleep_cycle_one">1 cycle</string>
+    <string name="sleep_cycle_few">%1$d cycles</string>
+    <string name="sleep_cycle_many">%1$d cycles</string>
+    <string name="sleep_dur_h">%1$dh</string>
+    <string name="sleep_dur_hm">%1$dh %2$dm</string>
+
+    <string name="countdown_less_than_min">Moins d\'une minute</string>
+    <string name="countdown_prefix">"Alarme dans "</string>
+    <string name="unit_day_short">j</string>
+    <string name="unit_hour_short">h</string>
+    <string name="unit_min_short">min</string>
+    <string name="snoozed_until">Répétée jusqu\'à %1$02d:%2$02d</string>
+    <string name="repeat_everyday">Tous les jours</string>
+    <string name="repeat_weekdays">Jours ouvrés</string>
+    <string name="repeat_weekends">Week-end</string>
+
+    <string-array name="weekday_letters">
+        <item>L</item>
+        <item>M</item>
+        <item>M</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+    <string-array name="weekday_short">
+        <item>Lun</item>
+        <item>Mar</item>
+        <item>Mer</item>
+        <item>Jeu</item>
+        <item>Ven</item>
+        <item>Sam</item>
+        <item>Dim</item>
+    </string-array>
+
+    <string name="alarm_notif_backup">Sonnerie de secours • Arrêter</string>
+    <string name="alarm_notif_simp">Alarme SimpMusic • Arrêter / Répéter</string>
+    <string name="alarm_notif_tap">Appuyez pour arrêter ou répéter</string>
+    <string name="alarm_notif_snooze_min">Répéter %1$dm</string>
+    <string name="alarm_channel_name">Alarmes</string>
+    <string name="tts_time_announcement">Il est %1$d heures %2$d.</string>
+
+    <string name="widget_config_title">Paramètres du widget</string>
+    <string name="widget_bg_color">Couleur de fond</string>
+    <string name="widget_theme_dark">Sombre</string>
+    <string name="widget_theme_light">Clair</string>
+    <string name="widget_opacity">Opacité du fond</string>
+    <string name="widget_opacity_pct">Opacité du fond : %1$d%% (0%% = transparent)</string>
+    <string name="widget_show_date">Afficher la date</string>
+    <string name="widget_show_date_widget">Afficher la date sur le widget</string>
+    <string name="widget_show_next_alarm">Afficher la prochaine alarme</string>
+    <string name="widget_appearance_dialog_title">Apparence des widgets</string>
+    <string name="widget_apply_all">Appliquer à tous</string>
+    <string name="widget_updated_toast">Widgets mis à jour</string>
+    <string name="widget_no_alarms">Aucune alarme</string>
+    <string name="widget_tap_add">Appuyez sur + dans l\'app</string>
+    <string name="widget_open">OUVRIR</string>
+    <string name="widget_on">ON</string>
+    <string name="widget_off">OFF</string>
+    <string name="widget_dual_local_sample">Local</string>
+    <string name="widget_dual_second_sample">New York</string>
+
+    <string name="genre_hiphop">Hip-Hop / Trap (Carti, Platina, Thug...)</string>
+    <string name="genre_lofi">Lo-Fi / Calme</string>
+    <string name="genre_pop">Pop / Énergique</string>
+    <string name="genre_electronic">Électro / EDM</string>
+    <string name="genre_phonk">Phonk / Énergie</string>
+    <string name="genre_rock">Rock / Alternatif</string>
+    <string name="genre_jazz">Jazz / Lounge</string>
+    <string name="genre_classical">Classique / Piano</string>
+    <string name="genre_random">N\'importe quel genre</string>
+    <string name="genre_custom_prefix">Artistes : %1$s</string>
+</resources>

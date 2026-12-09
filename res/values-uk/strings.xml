@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Годинник+</string>
+    <string name="tab_alarm">Будильник</string>
+    <string name="tab_world">Світовий час</string>
+    <string name="tab_stopwatch">Секундомір</string>
+    <string name="tab_timer">Таймер</string>
+
+    <string name="widget_digital_name">Цифровий годинник (стопка 2×1)</string>
+    <string name="widget_alarm_name">Будильник (віджет)</string>
+    <string name="widget_dual_name">Подвійний годинник</string>
+    <string name="widget_analog_name">Аналоговий годинник</string>
+
+    <string name="action_ok">ОК</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_delete">Видалити</string>
+    <string name="action_close">Закрити</string>
+    <string name="action_back">Назад</string>
+    <string name="action_create">Створити</string>
+    <string name="action_dismiss">Вимкнути</string>
+    <string name="action_snooze">Пауза</string>
+    <string name="action_hide">Сховати</string>
+    <string name="action_stop">Стоп</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_resume">Продовжити</string>
+    <string name="action_reset">Скинути</string>
+    <string name="action_start">Почати</string>
+    <string name="action_menu">Меню</string>
+
+    <string name="menu_language">Мова / Language</string>
+    <string name="lang_dialog_title">Мова додатку</string>
+    <string name="lang_system">Системна</string>
+
+    <string name="alarm_back_desc">Назад до будильників</string>
+    <string name="alarm_header_default">Будильник</string>
+    <string name="alarm_add_desc">Додати будильник</string>
+    <string name="alarm_scroll_top">Вгору</string>
+    <string name="group_whole">Уся група</string>
+    <string name="group_sample">Група 1</string>
+    <string name="group_open_tile">Відкрити ›</string>
+
+    <string name="banner_title">Групування схожих будильників</string>
+    <string name="banner_desc">Створіть групу, щоб вмикати/вимикати одразу кілька будильників. Ліміт: без обмежень (1000+).</string>
+    <string name="banner_create_group">Створити групу</string>
+
+    <string name="sel_count">Вибрано: %1$d</string>
+    <string name="sel_count_initial">Вибрано: 0</string>
+    <string name="sel_select_all">Вибрати всі</string>
+    <string name="sel_deselect_all">Зняти всі</string>
+    <string name="sel_toggle">Увімк/Вимк</string>
+    <string name="sel_add_to_group">Додати до групи</string>
+
+    <string name="alarms_empty_title">Немає будильників</string>
+    <string name="alarms_empty_sub">Натисніть + або +10 щоб створити будильники,\nабо поставте їх через CLI за секунду</string>
+    <string name="group_empty_title">Група порожня</string>
+    <string name="group_empty_sub">Натисніть + або +10, щоб додати будильники до «%1$s»</string>
+    <string name="alarms_all_off_initial">Усі будильники вимкнено</string>
+    <string name="alarms_all_off_total">Усі будильники вимкнено • Усього: %1$d</string>
+    <string name="alarms_none_active">Немає активних будильників</string>
+    <string name="group_no_alarms">У групі немає будильників</string>
+    <string name="group_all_off_total">Усі вимкнено • У групі: %1$d</string>
+    <string name="group_enabled_of_with_next">Увімкнено %1$d з %2$d • %3$s</string>
+    <string name="group_enabled_of">Увімкнено %1$d з %2$d</string>
+    <string name="group_section_prefix">Група: %1$s</string>
+    <string name="badge_folder">♪ Папка</string>
+
+    <string name="menu_group_enable_all">Увімкнути всі в групі</string>
+    <string name="menu_group_disable_all">Вимкнути всі в групі</string>
+    <string name="menu_group_add_series">Додати серію (+10) до групи</string>
+    <string name="menu_select_alarms">Вибрати будильники</string>
+    <string name="menu_group_rename">Перейменувати групу</string>
+    <string name="menu_group_delete_only">Видалити лише групу</string>
+    <string name="menu_group_delete_with_alarms">Видалити групу та всі будильники</string>
+
+    <string name="menu_create_group">Створити групу</string>
+    <string name="menu_add_series">Додати серію (+10 будильників)</string>
+    <string name="menu_enable_all">Увімкнути всі</string>
+    <string name="menu_disable_all">Вимкнути всі</string>
+    <string name="menu_widget_appearance">Прозорість віджетів</string>
+    <string name="menu_permissions">Дозволи (точні / поверх вікон / Live)</string>
+    <string name="menu_bridge_status">Статус керування через CLI</string>
+
+    <string name="dialog_create_group_title">Створення групи</string>
+    <string name="dialog_group_default_name">Група %1$d</string>
+    <string name="dialog_pick_group_title">Група</string>
+    <string name="group_none">Без групи</string>
+    <string name="group_opt_new_alarm">Новий будильник</string>
+    <string name="group_opt_rename">Перейменувати</string>
+    <string name="group_opt_delete_only">Видалити лише групу</string>
+    <string name="group_opt_delete_both">Видалити групу й будильники</string>
+    <string name="dialog_rename_group_title">Нова назва</string>
+
+    <string name="active_alarm_title">Будильник активний</string>
+    <string name="active_alarm_msg_default">Зараз активний будильник</string>
+
+    <string name="perms_title">Системні дозволи</string>
+    <string name="perm_tap_allow">Натисніть, щоб дозволити</string>
+    <string name="perm_exact_alarms">Точні будильники: %1$s</string>
+    <string name="perm_fullscreen">Екран блокування (FullScreen): %1$s</string>
+    <string name="perm_overlay">Поверх інших вікон (для SimpMusic): %1$s</string>
+    <string name="perm_live_updates">Живі сповіщення біля часу: %1$s%2$s</string>
+    <string name="perm_fmt_ok">" (формат OK)"</string>
+    <string name="perm_fmt_rejected">" (формат відхилено)"</string>
+    <string name="perm_now_bar">Samsung Now Bar (Параметри розробника)</string>
+    <string name="perm_dev_toast">Внизу → «Додатково» → «Живі сповіщення для всіх додатків»</string>
+    <string name="live_prompt_title">Живі сповіщення біля часу</string>
+    <string name="live_prompt_msg">Щоб таймер відображався зверху біля часу, перевірте дозвіл «Живі сповіщення» та перемикач у Параметрах розробника.</string>
+    <string name="live_prompt_later">Пізніше</string>
+    <string name="live_prompt_settings">Налаштування</string>
+
+    <string name="bridge_info_title">Годинник+ • Керування через CLI</string>
+    <string name="bridge_info_msg">Пакет: %1$s\nБудильників у базі: %2$d (без ліміту)\nГруп у базі: %3$d (без ліміту)\n\nУтиліта sclock у Termux керує будильниками, групами та серіями напряму без натискань по екрану.</string>
+
+    <string name="batch_title">Додати серію будильників</string>
+    <string name="batch_start_from">Починаючи з часу:</string>
+    <string name="batch_count">Кількість:</string>
+    <string name="batch_interval">Інтервал (хвилин):</string>
+    <string name="batch_label_hint">Назва (необов\'язково)</string>
+    <string name="batch_group_label">Група:</string>
+    <string name="batch_group_auto">+ Створити нову групу (авто)</string>
+    <string name="batch_sound_label">Звук:</string>
+    <string name="batch_sound_default">Мелодія за замовчуванням</string>
+    <string name="batch_sound_simp">SimpMusic (Хіп-хоп/Треп)</string>
+    <string name="batch_sound_folder">Папка з музикою (гучність будильника)</string>
+    <string name="batch_auto_group_name">Серія %1$02d:%2$02d</string>
+    <string name="batch_added_toast">Додано будильників: %1$d</string>
+    <string name="chip_plus_min">+%1$dхв</string>
+
+    <string name="world_local_time">Місцевий час</string>
+    <string name="world_add_city">Додати місто</string>
+    <string name="world_converter">Конвертер часу</string>
+    <string name="world_converter_title">Конвертер часових поясів</string>
+    <string name="world_search_hint">Пошук міста...</string>
+    <string name="world_delete_city_msg">Видалити місто зі списку?</string>
+    <string name="world_local_tz">Місцевий часовий пояс</string>
+    <string name="world_hours_ahead">На %1$s год пізніше.</string>
+    <string name="world_hours_behind">На %1$s год раніше.</string>
+    <string name="world_sample_city">Київ</string>
+    <string name="world_sample_diff">На 1 год пізніше.</string>
+
+    <string name="sw_lap">Коло</string>
+    <string name="sw_laps_count">Кіл: %1$d</string>
+    <string name="sw_running">Іде відлік</string>
+    <string name="sw_paused_prefix">Пауза • %1$s</string>
+    <string name="sw_metric_label">Час</string>
+
+    <string name="timer_new">Новий таймер</string>
+    <string name="timer_name_hint">Назва (необов\'язково)</string>
+    <string name="timer_to_presets">У пресети</string>
+    <string name="timer_launch">Запустити</string>
+    <string name="timer_default_name">Таймер %1$d</string>
+    <string name="timer_all_timers">← Усі таймери</string>
+    <string name="timer_all_timers_count">← Усі таймери (%1$d)</string>
+    <string name="timer_stop_all">Вимкнути всі</string>
+    <string name="timer_add_another">+ Ще таймер</string>
+    <string name="timer_done_suffix">%1$s • Готово!</string>
+    <string name="timer_finished_title">Таймер завершено!</string>
+    <string name="timer_finished_body">Натисніть Стоп або додайте +1:00</string>
+    <string name="timer_done_short">Готово!</string>
+    <string name="timer_timers_count">Таймери (%1$d)</string>
+    <string name="timer_timers_paused_count">Таймери на паузі (%1$d)</string>
+    <string name="timer_active_count_until">Активних: %1$d • До %2$s</string>
+    <string name="timer_ends_at">Завершиться о %1$s</string>
+    <string name="timer_remaining_metric">Залишилось</string>
+    <string name="timer_paused_metric">Пауза</string>
+    <string name="timer_plus_1m_short">+1хв</string>
+    <string name="timer_delete_desc">Видалити таймер</string>
+    <string name="timer_channel_name">Таймер і секундомір (Live)</string>
+    <string name="unit_h_short">год</string>
+    <string name="unit_m_short">хв</string>
+    <string name="unit_s_short">сек</string>
+
+    <string name="edit_select_date">Вибрати дату</string>
+    <string name="edit_label_hint">Назва будильника</string>
+    <string name="edit_sound">Звук</string>
+    <string name="edit_vibration">Вібрація</string>
+    <string name="edit_snooze">Пауза</string>
+    <string name="edit_groups">Групи будильників</string>
+    <string name="edit_bg_style">Фон сповіщення</string>
+    <string name="edit_delete_alarm">Видалити будильник</string>
+    <string name="edit_create_group">+ Створити нову групу</string>
+    <string name="repeat_prefix">Повтор: %1$s</string>
+    <string name="date_today_prefix">"Сьогодні-"</string>
+    <string name="date_tomorrow_prefix">"Завтра-"</string>
+    <string name="sound_plus_voice">" + Голос"</string>
+    <string name="sound_local_folder_default">Папка з музикою (рандом)</string>
+    <string name="sound_local_folder_short">Папка з музикою</string>
+    <string name="bg_aurora">Аврора (One UI)</string>
+    <string name="bg_midnight">Північ</string>
+    <string name="bg_sunset">Захід</string>
+    <string name="bg_ocean">Океан</string>
+
+    <string name="ring_open_simpmusic">Відкрити трек у SimpMusic</string>
+    <string name="ring_local_random_info">♪ Випадковий трек із папки</string>
+    <string name="ring_snooze_btn">Пауза (%1$d хв)</string>
+
+    <string name="sound_title">Звук будильника</string>
+    <string name="switch_on">Увімкнено</string>
+    <string name="sound_tts_title">Голосове сповіщення</string>
+    <string name="sound_tts_desc">Озвучення часу та назви будильника поверх музики</string>
+    <string name="sound_local_title">Папка з музикою на телефоні</string>
+    <string name="sound_local_sub_default">Випадковий трек • Гучність будильника</string>
+    <string name="sound_local_sub_folder">%1$s • Гучність будильника</string>
+    <string name="sound_local_sub_music">Випадковий трек із Music/Download • Гучність будильника</string>
+    <string name="sound_folder_btn">Папка</string>
+    <string name="sound_local_note">Грає випадковий трек із вибраної папки (або Music/Download) на гучності будильника, офлайн.</string>
+    <string name="sound_simp_title">SimpMusic (випадковий трек за жанром)</string>
+    <string name="sound_test_btn">Тест</string>
+    <string name="sound_simp_note">Одразу відкриває SimpMusic на гучності будильника. Якщо зупинити музику без вимкнення — спрацює резервний сигнал.</string>
+    <string name="sound_ringtone_title">Мелодія</string>
+    <string name="sound_ringtone_sub_default">Вибрати мелодію або файл</string>
+    <string name="sound_file_btn">Файл</string>
+    <string name="sound_volume_title">Гучність будильника</string>
+    <string name="sound_gradual">Поступове збільшення гучності</string>
+    <string name="sound_fetching_artist">Підбираю трек артиста...</string>
+    <string name="sound_simp_open_err">Не вдалося відкрити SimpMusic</string>
+    <string name="sound_custom_artists_opt">Свої артисти / стиль (через кому)...</string>
+    <string name="sound_custom_url_opt">Власне посилання YouTube Music / SimpMusic...</string>
+    <string name="sound_genre_picker_title">Жанр для SimpMusic</string>
+    <string name="sound_custom_artists_dialog_title">Артисти для випадкового вибору</string>
+    <string name="sound_custom_url_dialog_title">Посилання треку / плейлиста</string>
+    <string name="sound_custom_url_label">Власне посилання</string>
+    <string name="sound_ringtone_picker_title">Мелодія будильника</string>
+    <string name="sound_ringtone_default_name">Мелодія</string>
+    <string name="sound_audio_file_default">Аудіофайл</string>
+
+    <string name="snooze_interval_header">Інтервал</string>
+    <string name="snooze_min_5">5 хвилин</string>
+    <string name="snooze_min_10">10 хвилин</string>
+    <string name="snooze_min_15">15 хвилин</string>
+    <string name="snooze_min_30">30 хвилин</string>
+    <string name="snooze_custom">Свій</string>
+    <string name="snooze_custom_val">Свій (%1$d хв)</string>
+    <string name="snooze_custom_dialog_title">Свій інтервал (хвилини)</string>
+    <string name="snooze_repeat_header">Повторювати</string>
+    <string name="snooze_rep_3">3 рази</string>
+    <string name="snooze_rep_5">5 разів</string>
+    <string name="snooze_rep_inf">Нескінченно</string>
+    <string name="snooze_summary">%1$d хв, %2$s</string>
+    <string name="snooze_rep_forever_short">нескінченно</string>
+    <string name="snooze_rep_3_short">3 рази</string>
+    <string name="snooze_rep_n_short">%1$d разів</string>
+
+    <string name="sleep_title">Правильний сон</string>
+    <string name="sleep_subtitle">цикли по 90 хв</string>
+    <string name="sleep_fall_asleep">Засинання: %1$dхв</string>
+    <string name="sleep_selected_status">Вибрано: %1$02d:%2$02d • %3$s (%4$s сну + %5$dхв на засинання)</string>
+    <string name="sleep_cycle_one">1 цикл</string>
+    <string name="sleep_cycle_few">%1$d цикли</string>
+    <string name="sleep_cycle_many">%1$d циклів</string>
+    <string name="sleep_dur_h">%1$dгод</string>
+    <string name="sleep_dur_hm">%1$dгод %2$dхв</string>
+
+    <string name="countdown_less_than_min">Менше хвилини</string>
+    <string name="countdown_prefix">"Будильник спрацює через "</string>
+    <string name="unit_day_short">дн.</string>
+    <string name="unit_hour_short">год</string>
+    <string name="unit_min_short">хв</string>
+    <string name="snoozed_until">Відкладено до %1$02d:%2$02d</string>
+    <string name="repeat_everyday">Щодня</string>
+    <string name="repeat_weekdays">Будні</string>
+    <string name="repeat_weekends">Вихідні</string>
+
+    <string-array name="weekday_letters">
+        <item>П</item>
+        <item>В</item>
+        <item>С</item>
+        <item>Ч</item>
+        <item>П</item>
+        <item>С</item>
+        <item>Н</item>
+    </string-array>
+    <string-array name="weekday_short">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Нд</item>
+    </string-array>
+
+    <string name="alarm_notif_backup">Резервний сигнал • Натисніть Вимкнути</string>
+    <string name="alarm_notif_simp">SimpMusic будильник • Вимкнути / Пауза</string>
+    <string name="alarm_notif_tap">Натисніть, щоб вимкнути або відкласти</string>
+    <string name="alarm_notif_snooze_min">Пауза %1$dхв</string>
+    <string name="alarm_channel_name">Будильники</string>
+    <string name="tts_time_announcement">Зараз %1$d годин %2$d хвилин.</string>
+
+    <string name="widget_config_title">Налаштування віджета</string>
+    <string name="widget_bg_color">Колір фону</string>
+    <string name="widget_theme_dark">Темний</string>
+    <string name="widget_theme_light">Світлий</string>
+    <string name="widget_opacity">Непрозорість фону</string>
+    <string name="widget_opacity_pct">Непрозорість фону: %1$d%% (0%% = повністю прозорий)</string>
+    <string name="widget_show_date">Показувати дату</string>
+    <string name="widget_show_date_widget">Показувати дату на віджеті</string>
+    <string name="widget_show_next_alarm">Показувати найближчий будильник</string>
+    <string name="widget_appearance_dialog_title">Зовнішній вигляд віджетів</string>
+    <string name="widget_apply_all">Застосувати до всіх</string>
+    <string name="widget_updated_toast">Віджети оновлено</string>
+    <string name="widget_no_alarms">Немає будильників</string>
+    <string name="widget_tap_add">Натисніть + у додатку</string>
+    <string name="widget_open">ВІДКР</string>
+    <string name="widget_on">УВІМК</string>
+    <string name="widget_off">ВИМК</string>
+    <string name="widget_dual_local_sample">Місцевий</string>
+    <string name="widget_dual_second_sample">Київ</string>
+
+    <string name="genre_hiphop">Хіп-хоп / Треп (Carti, Платина, Thug...)</string>
+    <string name="genre_lofi">Lo-Fi / Спокійна</string>
+    <string name="genre_pop">Поп / Енергійна</string>
+    <string name="genre_electronic">Електроніка / EDM</string>
+    <string name="genre_phonk">Фонк / Драйв</string>
+    <string name="genre_rock">Рок / Альтернатива</string>
+    <string name="genre_jazz">Джаз / Кав\'ярня</string>
+    <string name="genre_classical">Класика / Піаніно</string>
+    <string name="genre_random">Будь-який випадковий жанр</string>
+    <string name="genre_custom_prefix">Артисти: %1$s</string>
+</resources>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_gradient"
+    android:fitsSystemWindows="true">
+
+    <ViewFlipper
+        android:id="@+id/tab_flipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <include layout="@layout/tab_alarm" />
+        <include layout="@layout/tab_world" />
+        <include layout="@layout/tab_stopwatch" />
+        <include layout="@layout/tab_timer" />
+
+    </ViewFlipper>
+
+    <!-- Scroll-to-top button matching video 00:10 & 00:17 -->
+    <ImageButton
+        android:id="@+id/btn_scroll_top"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="92dp"
+        android:background="@drawable/bg_pill_nav"
+        android:src="@drawable/ic_arrow_up"
+        android:padding="9dp"
+        android:scaleType="centerInside"
+        android:visibility="gone"
+        android:contentDescription="@string/alarm_scroll_top" />
+
+    <!-- Floating One UI 8.5 Glass Bottom Pill Navigation -->
+    <LinearLayout
+        android:id="@+id/bottom_nav_pill"
+        android:layout_width="wrap_content"
+        android:layout_height="60dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_pill_nav"
+        android:elevation="10dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <FrameLayout
+            android:id="@+id/nav_alarm"
+            android:layout_width="64dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_pill_active">
+            <ImageView
+                android:id="@+id/nav_alarm_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_tab_alarm" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/nav_world"
+            android:layout_width="64dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="4dp">
+            <ImageView
+                android:id="@+id/nav_world_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_tab_world"
+                android:alpha="0.65" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/nav_stopwatch"
+            android:layout_width="64dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="4dp">
+            <ImageView
+                android:id="@+id/nav_stopwatch_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_tab_stopwatch"
+                android:alpha="0.65" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/nav_timer"
+            android:layout_width="64dp"
+            android:layout_height="46dp">
+            <ImageView
+                android:id="@+id/nav_timer_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_tab_timer"
+                android:alpha="0.65" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_gradient"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp">
+
+        <ImageButton
+            android:id="@+id/btn_snooze_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            android:padding="10dp"
+            android:contentDescription="@string/action_back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="@string/edit_snooze"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_elevated"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="22dp"
+                android:paddingEnd="18dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/switch_on"
+                    android:textColor="@color/primary_indigo"
+                    android:textSize="18sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <Switch
+                    android:id="@+id/sw_snooze_master"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:track="@drawable/bg_switch_track"
+                    android:thumb="@drawable/bg_switch_thumb"
+                    android:text=""
+                    android:showText="false" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="14dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/snooze_interval_header"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <RadioGroup
+                android:id="@+id/rg_snooze_interval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <RadioButton android:id="@+id/rb_int_5" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_min_5" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+                <RadioButton android:id="@+id/rb_int_10" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_min_10" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+                <RadioButton android:id="@+id/rb_int_15" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_min_15" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+                <RadioButton android:id="@+id/rb_int_30" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_min_30" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+                <RadioButton android:id="@+id/rb_int_custom" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_custom" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="14dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/snooze_repeat_header"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <RadioGroup
+                android:id="@+id/rg_snooze_repeat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <RadioButton android:id="@+id/rb_rep_3" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_rep_3" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+                <RadioButton android:id="@+id/rb_rep_5" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_rep_5" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+                <RadioButton android:id="@+id/rb_rep_inf" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/snooze_rep_inf" android:textColor="@color/text_primary" android:textSize="16sp" android:buttonTint="@color/primary_indigo" />
+            </RadioGroup>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,11 @@
+build/
+.sdk/
+*.keystore
+*.jks
+.bridge_token
+*.apk
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.idea/

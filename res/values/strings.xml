@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Clock+</string>
+    <string name="tab_alarm">Alarm</string>
+    <string name="tab_world">World Clock</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+    <string name="tab_timer">Timer</string>
+
+    <string name="widget_digital_name">Digital clock (stack 2×1)</string>
+    <string name="widget_alarm_name">Alarm (widget)</string>
+    <string name="widget_dual_name">Dual clock</string>
+    <string name="widget_analog_name">Analog clock</string>
+
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_close">Close</string>
+    <string name="action_back">Back</string>
+    <string name="action_create">Create</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_snooze">Snooze</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_start">Start</string>
+    <string name="action_menu">Menu</string>
+
+    <string name="menu_language">Language</string>
+    <string name="lang_dialog_title">App language</string>
+    <string name="lang_system">System default</string>
+
+    <string name="alarm_back_desc">Back to alarms</string>
+    <string name="alarm_header_default">Alarm</string>
+    <string name="alarm_add_desc">Add alarm</string>
+    <string name="alarm_scroll_top">Top</string>
+    <string name="group_whole">Whole group</string>
+    <string name="group_sample">Group 1</string>
+    <string name="group_open_tile">Open ›</string>
+
+    <string name="banner_title">Group similar alarms</string>
+    <string name="banner_desc">Create a group to toggle multiple alarms at once. Limit: unlimited (1000+).</string>
+    <string name="banner_create_group">Create group</string>
+
+    <string name="sel_count">Selected: %1$d</string>
+    <string name="sel_count_initial">Selected: 0</string>
+    <string name="sel_select_all">Select all</string>
+    <string name="sel_deselect_all">Deselect all</string>
+    <string name="sel_toggle">On/Off</string>
+    <string name="sel_add_to_group">Add to group</string>
+
+    <string name="alarms_empty_title">No alarms</string>
+    <string name="alarms_empty_sub">Tap + or +10 to create alarms,\nor trigger them from the CLI in a second</string>
+    <string name="group_empty_title">Group is empty</string>
+    <string name="group_empty_sub">Tap + or +10 to add alarms to \"%1$s\"</string>
+    <string name="alarms_all_off_initial">All alarms are off</string>
+    <string name="alarms_all_off_total">All alarms off • Total: %1$d</string>
+    <string name="alarms_none_active">No active alarms</string>
+    <string name="group_no_alarms">No alarms in group</string>
+    <string name="group_all_off_total">All off • In group: %1$d</string>
+    <string name="group_enabled_of_with_next">%1$d of %2$d enabled • %3$s</string>
+    <string name="group_enabled_of">%1$d of %2$d enabled</string>
+    <string name="group_section_prefix">Group: %1$s</string>
+    <string name="badge_folder">♪ Folder</string>
+
+    <string name="menu_group_enable_all">Enable all in group</string>
+    <string name="menu_group_disable_all">Disable all in group</string>
+    <string name="menu_group_add_series">Add series (+10) to group</string>
+    <string name="menu_select_alarms">Select alarms</string>
+    <string name="menu_group_rename">Rename group</string>
+    <string name="menu_group_delete_only">Delete group only</string>
+    <string name="menu_group_delete_with_alarms">Delete group and all alarms</string>
+
+    <string name="menu_create_group">Create group</string>
+    <string name="menu_add_series">Add series (+10 alarms)</string>
+    <string name="menu_enable_all">Enable all</string>
+    <string name="menu_disable_all">Disable all</string>
+    <string name="menu_widget_appearance">Widget appearance</string>
+    <string name="menu_permissions">Permissions (Exact / Overlay / Live)</string>
+    <string name="menu_bridge_status">Headless CLI &amp; bridge status</string>
+
+    <string name="dialog_create_group_title">Create group</string>
+    <string name="dialog_group_default_name">Group %1$d</string>
+    <string name="dialog_pick_group_title">Group</string>
+    <string name="group_none">Unassigned</string>
+    <string name="group_opt_new_alarm">New alarm</string>
+    <string name="group_opt_rename">Rename</string>
+    <string name="group_opt_delete_only">Delete group only</string>
+    <string name="group_opt_delete_both">Delete group &amp; alarms</string>
+    <string name="dialog_rename_group_title">New name</string>
+
+    <string name="active_alarm_title">Alarm is ringing</string>
+    <string name="active_alarm_msg_default">An alarm is currently active</string>
+
+    <string name="perms_title">System permissions</string>
+    <string name="perm_tap_allow">Tap to grant</string>
+    <string name="perm_exact_alarms">Exact alarms: %1$s</string>
+    <string name="perm_fullscreen">Lock screen (FullScreen): %1$s</string>
+    <string name="perm_overlay">Draw over other apps (for SimpMusic): %1$s</string>
+    <string name="perm_live_updates">Live notifications next to clock: %1$s%2$s</string>
+    <string name="perm_fmt_ok">" (format OK)"</string>
+    <string name="perm_fmt_rejected">" (format rejected)"</string>
+    <string name="perm_now_bar">Samsung Now Bar (Developer options)</string>
+    <string name="perm_dev_toast">Bottom → \"Additional\" → \"Live notifications for all apps\"</string>
+    <string name="live_prompt_title">Live notifications next to clock</string>
+    <string name="live_prompt_msg">To show the active timer in the status bar chip, check the Live notifications permission and Developer options toggle.</string>
+    <string name="live_prompt_later">Later</string>
+    <string name="live_prompt_settings">Settings</string>
+
+    <string name="bridge_info_title">Clock+ • Headless CLI</string>
+    <string name="bridge_info_msg">Package: %1$s\nAlarms in DB: %2$d (unlimited)\nGroups in DB: %3$d (unlimited)\n\nThe sclock Termux CLI can manage alarms, groups, and series directly without UI automation.</string>
+
+    <string name="batch_title">Add alarm series</string>
+    <string name="batch_start_from">Starting from:</string>
+    <string name="batch_count">Count:</string>
+    <string name="batch_interval">Interval (minutes):</string>
+    <string name="batch_label_hint">Label (optional)</string>
+    <string name="batch_group_label">Group:</string>
+    <string name="batch_group_auto">+ Create new group (auto)</string>
+    <string name="batch_sound_label">Sound:</string>
+    <string name="batch_sound_default">Default ringtone</string>
+    <string name="batch_sound_simp">SimpMusic (Hip-Hop/Trap)</string>
+    <string name="batch_sound_folder">Music folder (alarm volume)</string>
+    <string name="batch_auto_group_name">Series %1$02d:%2$02d</string>
+    <string name="batch_added_toast">Alarms added: %1$d</string>
+    <string name="chip_plus_min">+%1$dm</string>
+
+    <string name="world_local_time">Local time</string>
+    <string name="world_add_city">Add city</string>
+    <string name="world_converter">Time converter</string>
+    <string name="world_converter_title">Time zone converter</string>
+    <string name="world_search_hint">Search city...</string>
+    <string name="world_delete_city_msg">Remove city from list?</string>
+    <string name="world_local_tz">Local time zone</string>
+    <string name="world_hours_ahead">%1$s h ahead</string>
+    <string name="world_hours_behind">%1$s h behind</string>
+    <string name="world_sample_city">New York</string>
+    <string name="world_sample_diff">6 h behind</string>
+
+    <string name="sw_lap">Lap</string>
+    <string name="sw_laps_count">Laps: %1$d</string>
+    <string name="sw_running">Running</string>
+    <string name="sw_paused_prefix">Paused • %1$s</string>
+    <string name="sw_metric_label">Elapsed</string>
+
+    <string name="timer_new">New timer</string>
+    <string name="timer_name_hint">Name (optional)</string>
+    <string name="timer_to_presets">Save preset</string>
+    <string name="timer_launch">Start</string>
+    <string name="timer_default_name">Timer %1$d</string>
+    <string name="timer_all_timers">← All timers</string>
+    <string name="timer_all_timers_count">← All timers (%1$d)</string>
+    <string name="timer_stop_all">Stop all</string>
+    <string name="timer_add_another">+ Add timer</string>
+    <string name="timer_done_suffix">%1$s • Done!</string>
+    <string name="timer_finished_title">Timer finished!</string>
+    <string name="timer_finished_body">Tap Stop or add +1:00</string>
+    <string name="timer_done_short">Done!</string>
+    <string name="timer_timers_count">Timers (%1$d)</string>
+    <string name="timer_timers_paused_count">Timers paused (%1$d)</string>
+    <string name="timer_active_count_until">Active: %1$d • Until %2$s</string>
+    <string name="timer_ends_at">Ends at %1$s</string>
+    <string name="timer_remaining_metric">Remaining</string>
+    <string name="timer_paused_metric">Paused</string>
+    <string name="timer_plus_1m_short">+1m</string>
+    <string name="timer_delete_desc">Delete timer</string>
+    <string name="timer_channel_name">Timer &amp; Stopwatch (Live)</string>
+    <string name="unit_h_short">h</string>
+    <string name="unit_m_short">m</string>
+    <string name="unit_s_short">s</string>
+
+    <string name="edit_select_date">Select date</string>
+    <string name="edit_label_hint">Alarm name</string>
+    <string name="edit_sound">Sound</string>
+    <string name="edit_vibration">Vibration</string>
+    <string name="edit_snooze">Snooze</string>
+    <string name="edit_groups">Alarm groups</string>
+    <string name="edit_bg_style">Alert background</string>
+    <string name="edit_delete_alarm">Delete alarm</string>
+    <string name="edit_create_group">+ Create new group</string>
+    <string name="repeat_prefix">Repeat: %1$s</string>
+    <string name="date_today_prefix">"Today - "</string>
+    <string name="date_tomorrow_prefix">"Tomorrow - "</string>
+    <string name="sound_plus_voice">" + Voice"</string>
+    <string name="sound_local_folder_default">Music folder (random)</string>
+    <string name="sound_local_folder_short">Music folder</string>
+    <string name="bg_aurora">Aurora (One UI)</string>
+    <string name="bg_midnight">Midnight</string>
+    <string name="bg_sunset">Sunset</string>
+    <string name="bg_ocean">Ocean</string>
+
+    <string name="ring_open_simpmusic">Open track in SimpMusic</string>
+    <string name="ring_local_random_info">♪ Random track from folder</string>
+    <string name="ring_snooze_btn">Snooze (%1$d min)</string>
+
+    <string name="sound_title">Alarm sound</string>
+    <string name="switch_on">On</string>
+    <string name="sound_tts_title">Voice announcement</string>
+    <string name="sound_tts_desc">Speak current time and alarm name over music</string>
+    <string name="sound_local_title">Phone music folder</string>
+    <string name="sound_local_sub_default">Random track • Alarm volume</string>
+    <string name="sound_local_sub_folder">%1$s • Alarm volume</string>
+    <string name="sound_local_sub_music">Random track from Music/Download • Alarm volume</string>
+    <string name="sound_folder_btn">Folder</string>
+    <string name="sound_local_note">Plays a random track from your folder (or Music/Download) at alarm volume, offline, with full-screen controls.</string>
+    <string name="sound_simp_title">SimpMusic (random track by genre)</string>
+    <string name="sound_test_btn">Test</string>
+    <string name="sound_simp_note">Launches SimpMusic directly on alarm volume. Backup ringtone triggers if music pauses without dismissing.</string>
+    <string name="sound_ringtone_title">Ringtone</string>
+    <string name="sound_ringtone_sub_default">Select ringtone or audio file</string>
+    <string name="sound_file_btn">File</string>
+    <string name="sound_volume_title">Alarm volume</string>
+    <string name="sound_gradual">Gradually increase volume</string>
+    <string name="sound_fetching_artist">Finding artist track...</string>
+    <string name="sound_simp_open_err">Could not open SimpMusic</string>
+    <string name="sound_custom_artists_opt">Custom artists / style (comma-separated)...</string>
+    <string name="sound_custom_url_opt">Custom YouTube Music / SimpMusic link...</string>
+    <string name="sound_genre_picker_title">Genre for SimpMusic</string>
+    <string name="sound_custom_artists_dialog_title">Artists for random selection</string>
+    <string name="sound_custom_url_dialog_title">Track / playlist link</string>
+    <string name="sound_custom_url_label">Custom link</string>
+    <string name="sound_ringtone_picker_title">Alarm tone</string>
+    <string name="sound_ringtone_default_name">Ringtone</string>
+    <string name="sound_audio_file_default">Audio file</string>
+
+    <string name="snooze_interval_header">Interval</string>
+    <string name="snooze_min_5">5 minutes</string>
+    <string name="snooze_min_10">10 minutes</string>
+    <string name="snooze_min_15">15 minutes</string>
+    <string name="snooze_min_30">30 minutes</string>
+    <string name="snooze_custom">Custom</string>
+    <string name="snooze_custom_val">Custom (%1$d min)</string>
+    <string name="snooze_custom_dialog_title">Custom interval (minutes)</string>
+    <string name="snooze_repeat_header">Repeat</string>
+    <string name="snooze_rep_3">3 times</string>
+    <string name="snooze_rep_5">5 times</string>
+    <string name="snooze_rep_inf">Forever</string>
+    <string name="snooze_summary">%1$d min, %2$s</string>
+    <string name="snooze_rep_forever_short">forever</string>
+    <string name="snooze_rep_3_short">3 times</string>
+    <string name="snooze_rep_n_short">%1$d times</string>
+
+    <string name="sleep_title">Smart sleep</string>
+    <string name="sleep_subtitle">90-min cycles</string>
+    <string name="sleep_fall_asleep">Fall asleep: %1$dm</string>
+    <string name="sleep_selected_status">Selected: %1$02d:%2$02d • %3$s (%4$s sleep + %5$dm to fall asleep)</string>
+    <string name="sleep_cycle_one">1 cycle</string>
+    <string name="sleep_cycle_few">%1$d cycles</string>
+    <string name="sleep_cycle_many">%1$d cycles</string>
+    <string name="sleep_dur_h">%1$dh</string>
+    <string name="sleep_dur_hm">%1$dh %2$dm</string>
+
+    <string name="countdown_less_than_min">Less than a minute</string>
+    <string name="countdown_prefix">"Alarm in "</string>
+    <string name="unit_day_short">d</string>
+    <string name="unit_hour_short">h</string>
+    <string name="unit_min_short">m</string>
+    <string name="snoozed_until">Snoozed until %1$02d:%2$02d</string>
+    <string name="repeat_everyday">Every day</string>
+    <string name="repeat_weekdays">Weekdays</string>
+    <string name="repeat_weekends">Weekends</string>
+
+    <string-array name="weekday_letters">
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
+    <string-array name="weekday_short">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+
+    <string name="alarm_notif_backup">Backup ringtone • Tap Dismiss</string>
+    <string name="alarm_notif_simp">SimpMusic alarm • Dismiss / Snooze</string>
+    <string name="alarm_notif_tap">Tap to dismiss or snooze</string>
+    <string name="alarm_notif_snooze_min">Snooze %1$dm</string>
+    <string name="alarm_channel_name">Alarms</string>
+    <string name="tts_time_announcement">It is %1$d %2$02d.</string>
+
+    <string name="widget_config_title">Widget settings</string>
+    <string name="widget_bg_color">Background color</string>
+    <string name="widget_theme_dark">Dark</string>
+    <string name="widget_theme_light">Light</string>
+    <string name="widget_opacity">Background opacity</string>
+    <string name="widget_opacity_pct">Background opacity: %1$d%% (0%% = transparent)</string>
+    <string name="widget_show_date">Show date</string>
+    <string name="widget_show_date_widget">Show date on widget</string>
+    <string name="widget_show_next_alarm">Show next alarm</string>
+    <string name="widget_appearance_dialog_title">Widget appearance</string>
+    <string name="widget_apply_all">Apply to all</string>
+    <string name="widget_updated_toast">Widgets updated</string>
+    <string name="widget_no_alarms">No alarms</string>
+    <string name="widget_tap_add">Tap + in app</string>
+    <string name="widget_open">OPEN</string>
+    <string name="widget_on">ON</string>
+    <string name="widget_off">OFF</string>
+    <string name="widget_dual_local_sample">Local</string>
+    <string name="widget_dual_second_sample">New York</string>
+
+    <string name="genre_hiphop">Hip-Hop / Trap (Carti, Platina, Thug...)</string>
+    <string name="genre_lofi">Lo-Fi / Chill</string>
+    <string name="genre_pop">Pop / Energetic</string>
+    <string name="genre_electronic">Electronic / EDM</string>
+    <string name="genre_phonk">Phonk / Drive</string>
+    <string name="genre_rock">Rock / Alternative</string>
+    <string name="genre_jazz">Jazz / Lounge</string>
+    <string name="genre_classical">Classical / Piano</string>
+    <string name="genre_random">Any random genre</string>
+    <string name="genre_custom_prefix">Artists: %1$s</string>
+</resources>
