@@ -308,12 +308,23 @@ with torch.inference_mode():
     )
 print(f"diffusion: {time.time() - t0:.1f}s", flush=True)
 
+# Free the diffusion model (peak ~9 GB) before VAE decoding to reduce
+# peak memory; the VAE decoder needs its own (smaller) footprint.
+del cfm
+gc.collect()
+import resource as _res  # noqa: E402
+print(
+    f"after del cfm: rss {_res.getrusage(_res.RUSAGE_SELF).ru_maxrss/1024.0:.0f}MB",
+    flush=True,
+)
+
 from einops import rearrange  # noqa: E402
 import soundfile as sf  # noqa: E402
 
 t0 = time.time()
 outs = []
-for latent in latents:
+for i, latent in enumerate(latents):
+    print(f"vae decode latent {i}/{len(latents)}...", flush=True)
     latent = latent.to(torch.float32).transpose(1, 2)
     o = decode_audio(latent, vae, chunked=True)
     o = rearrange(o, "b d n -> d (b n)")
