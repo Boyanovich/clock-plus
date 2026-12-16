@@ -308,79 +308,24 @@ with torch.inference_mode():
     )
 print(f"diffusion: {time.time() - t0:.1f}s", flush=True)
 
-# Free the diffusion model (peak ~9 GB) before VAE decoding to reduce
-# peak memory; the VAE decoder needs its own (smaller) footprint.
-# Also drop the bound method _orig_forward, which still holds a
-# reference to cfm.transformer.
-del cfm
-try:
-    del _orig_forward
-except UnboundLocalError:
-    pass
-gc.collect()
-import resource as _res  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Phase boundary: save latents, then REPLACE this process with decode.py.
+# The diffusion model peaks at ~9 GB RSS and Python/PyTorch do not return
+# that memory to the OS on del/gc, so decoding the VAE in-process OOM-killed
+# the runner. execv gives the decoder a clean process with only the VAE.
+latents_path = os.path.join(OUT_DIR, "latents.pt")
+torch.save(
+    [lat.detach().cpu().to(torch.float16) for lat in latents],
+    latents_path,
+)
 print(
-    f"after del cfm: rss {int(_res.getrusage(_res.RUSAGE_SELF).ru_maxrss/1024.0)}MB",
+    f"latents saved: {latents_path} ({os.path.getsize(latents_path)/1e6:.1f} MB), "
+    f"rss {int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024.0)}MB; "
+    f"re-exec into decode phase...",
     flush=True,
 )
-
-from einops import rearrange  # noqa: E402
-import soundfile as sf  # noqa: E402
-
-t0 = time.time()
-outs = []
-for i, latent in enumerate(latents):
-    print(f"vae decode latent {i}/{len(latents)}...", flush=True)
-    latent = latent.to(torch.float32).transpose(1, 2)
-    o = decode_audio(latent, vae, chunked=True)
-    o = rearrange(o, "b d n -> d (b n)")
-    o = o.to(torch.float32)
-    o = o / o.abs().max().clamp(min=1e-8)
-    o = o.clamp(-1, 1)
-    outs.append(o.cpu())
-print(f"vae decode: {time.time() - t0:.1f}s", flush=True)
-
-wav = outs[0].T.numpy().astype(np.float32)  # (samples, channels)
-out_wav = os.path.join(OUT_DIR, "output.wav")
-sf.write(out_wav, wav, 44100, subtype="PCM_16")
-raw_dur = len(wav) / 44100.0
-print(f"raw audio: {raw_dur:.3f}s, saved {out_wav}", flush=True)
-
-# ---------------------------------------------------------------- postprocess
-tempo = raw_dur / TARGET_DURATION
-if tempo < 0.5:
-    tempo = 0.5
-res_mp3 = os.path.join(OUT_DIR, "result.mp3")
-af = (
-    f"atempo={tempo:.8f},loudnorm=I=-14:TP=-1.5:LRA=11,"
-    f"apad=whole_dur={TARGET_DURATION},atrim=0:{TARGET_DURATION},"
-    f"afade=t=in:st=0:d=0.4,afade=t=out:st={TARGET_DURATION - 2.0:.2f}:d=2.0"
-)
-subprocess.run(
-    [
-        "ffmpeg", "-y", "-i", out_wav,
-        "-af", af, "-ar", "44100", "-ac", "2",
-        "-c:a", "libmp3lame", "-b:a", "320k",
-        "-metadata", "title=Рашен Новый год (AI)",
-        "-metadata", "artist=DiffRhythm AI",
-        res_mp3,
-    ],
-    check=True,
-)
-print(f"tempo={tempo:.6f}; mp3 saved: {res_mp3}", flush=True)
-
-probe = subprocess.run(
-    ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", res_mp3],
-    capture_output=True, text=True,
-)
-print("FFPROBE_DURATION:", probe.stdout.strip(), flush=True)
-try:
-    from mutagen.mp3 import MP3
-    m = MP3(res_mp3)
-    dur = m.info.length
-    print("MUTAGEN_DURATION:", round(dur, 3), "size", os.path.getsize(res_mp3), flush=True)
-    with open(os.path.join(OUT_DIR, "info.txt"), "w", encoding="utf-8") as f:
-        f.write(f"raw_dur={raw_dur:.3f}\nmp3_dur={dur:.3f}\nsteps={STEPS}\nseed={SEED}\ncfg={CFG}\nstyle={STYLE}\n")
-        f.write(f"lines={len(lines)}\ntokens={sum(counts)}\nunknown={UNKNOWN_CHARS}\n")
-except Exception as e:
-    print("mutagen err", e, flush=True)
+sys.stdout.flush()
+sys.stderr.flush()
+decode_path = os.path.join(SONG_DIR, "decode.py")
+os.execv(sys.executable, [sys.executable, decode_path, latents_path, OUT_DIR])
