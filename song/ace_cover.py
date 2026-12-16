@@ -189,6 +189,20 @@ def main():
     if not ok:
         raise SystemExit(f"handler init failed: {status}")
 
+    if os.environ.get("SKIP_TEST") == "1":
+        print("SKIP_TEST=1: going straight to full generation", flush=True)
+        full_lyrics = lyrics_block(sections)
+        full_mp3 = run_cover(handler, os.path.join(SONG_DIR, "original.mp3"), full_lyrics, "full")
+        final_dur, raw_dur = postprocess(full_mp3)
+        transcript_full, recall_full = transcribe_score(os.path.join(OUT_DIR, "result.mp3"), [l for s in sections for l in s])
+        with open(os.path.join(OUT_DIR, "info.txt"), "w", encoding="utf-8") as f:
+            f.write(f"test_recall=skipped\nfull_recall={recall_full:.3f}\n")
+            f.write(f"raw_dur={raw_dur:.3f}\nfinal_dur={final_dur:.3f}\n")
+            f.write(f"cover_strength={COVER_STRENGTH}\ncaption={CAPTION}\n")
+            f.write(f"full_transcript={transcript_full}\n")
+        print("DONE", flush=True)
+        return
+
     # ---- test segment (60 s crop, first verse) ----
     crop = os.path.join(OUT_DIR, "orig60.mp3")
     subprocess.run(
