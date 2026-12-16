@@ -144,6 +144,118 @@ def place_lines(lines, durs, starts):
     return placements
 
 
+# ---------------------------------------------------------------------------
+# Optional autotune: pitch-shift TTS chunks toward the original vocal
+# melody (median F0 per ~0.28 s chunk from the Demucs vocals stem).
+# This turns plain speech into a chant/sung-like delivery that follows
+# the original tune. Ratios are clamped to avoid chipmunk artifacts.
+# ---------------------------------------------------------------------------
+AUTOTUNE = os.environ.get("AUTOTUNE", "0") == "1"
+
+
+def _median_f0_in(f0, voiced, t0, t1, hop=256, sr=SR):
+    if f0 is None or len(f0) == 0:
+        return float("nan")
+    i0 = max(0, int(t0 * sr / hop))
+    i1 = min(len(f0), int(t1 * sr / hop) + 1)
+    if i1 <= i0:
+        return float("nan")
+    vals = f0[i0:i1]
+    v = voiced[i0:i1] if voiced is not None else np.ones(len(vals), dtype=bool)
+    vals = vals[v & np.isfinite(vals) & (vals > 40) & (vals < 800)]
+    if len(vals) < 2:
+        return float("nan")
+    return float(np.median(vals))
+
+
+def _pyin(y, sr):
+    import librosa
+    f0, voiced, _prob = librosa.pyin(
+        y.astype(np.float32), fmin=50, fmax=600, sr=sr,
+        frame_length=1024, hop_length=256,
+    )
+    if f0 is None:
+        return None, None
+    return f0, voiced
+
+
+def _ffmpeg_pitch_shift(samples, sr, ratio, tmpdir, tag):
+    src = os.path.join(tmpdir, f"{tag}_in.wav")
+    dst = os.path.join(tmpdir, f"{tag}_out.wav")
+    sf.write(src, samples.astype(np.float32), sr, subtype="PCM_16")
+    probe = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-h", "filter=rubberband"],
+        capture_output=True, text=True,
+    )
+    if probe.returncode == 0 and "pitch" in (probe.stdout + probe.stderr):
+        af = f"rubberband=pitch={ratio:.5f}"
+    else:
+        af = f"asetrate={int(sr * ratio)},atempo={1.0 / ratio:.6f},aresample={sr}"
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", src, "-af", af, "-ar", str(sr), dst],
+        check=True, capture_output=True, timeout=120,
+    )
+    data, sr2 = sf.read(dst, always_2d=True, dtype="float32")
+    return data.mean(axis=1)
+
+
+def autotune_line(mono, orig_seg, sr, tag):
+    try:
+        src_f0, src_voiced = _pyin(mono, sr)
+        tgt_f0, tgt_voiced = _pyin(orig_seg, sr)
+    except Exception as e:
+        print(f"autotune {tag}: pyin failed ({e}), keeping plain voice", flush=True)
+        return mono
+    dur = len(mono) / sr
+    tgt_all = _median_f0_in(tgt_f0, tgt_voiced, 0.0, dur, sr=sr)
+    tmpdir = os.path.join(OUT_DIR, "autotune_chunks")
+    os.makedirs(tmpdir, exist_ok=True)
+    out = np.zeros_like(mono)
+    chunk_len = int(0.28 * sr)
+    pos = 0
+    ci = 0
+    ratios = []
+    while pos < len(mono):
+        end = min(len(mono), pos + chunk_len)
+        t0, t1 = pos / sr, end / sr
+        src_med = _median_f0_in(src_f0, src_voiced, t0, t1, sr=sr)
+        tgt_med = _median_f0_in(tgt_f0, tgt_voiced, t0, t1, sr=sr)
+        if not np.isfinite(tgt_med):
+            tgt_med = tgt_all
+        ratio = 1.0
+        if np.isfinite(src_med) and np.isfinite(tgt_med) and src_med > 0:
+            ratio = float(np.clip(tgt_med / src_med, 0.55, 1.9))
+        ratios.append(ratio)
+        chunk = mono[pos:end]
+        if abs(ratio - 1.0) < 0.03:
+            proc = chunk
+        else:
+            try:
+                proc = _ffmpeg_pitch_shift(chunk, sr, ratio, tmpdir, f"{tag}_{ci}")
+            except Exception as e:
+                print(f"autotune {tag} chunk {ci} shift failed ratio={ratio:.2f}: {e}", flush=True)
+                proc = chunk
+        if len(proc) < len(chunk):
+            proc = np.pad(proc, (0, len(chunk) - len(proc)))
+        else:
+            proc = proc[:len(chunk)]
+        # short fades at chunk edges to hide joins
+        fl = min(int(0.015 * sr), len(proc) // 2)
+        if fl > 0 and ci > 0:
+            proc = proc.copy()
+            proc[:fl] *= np.linspace(0.6, 1.0, fl, dtype=np.float32)
+        out[pos:end] = proc
+        pos = end
+        ci += 1
+    if ratios:
+        print(
+            f"autotune {tag}: chunks={len(ratios)} ratio mean={np.mean(ratios):.2f} "
+            f"min={np.min(ratios):.2f} max={np.max(ratios):.2f} tgt_med={tgt_all:.0f}Hz",
+            flush=True,
+        )
+    return out
+
+
 def main():
     raw = open(os.path.join(SONG_DIR, "lyrics.txt"), encoding="utf-8").read()
     lines = [s.strip() for s in raw.splitlines() if s.strip()]
@@ -161,12 +273,13 @@ def main():
 
     paths, durs = synth_lines(lines)
     starts = phrase_starts(vocals[:len(backing)])
+    vocals_mono = vocals.mean(axis=1)
     placements = place_lines(lines, durs, starts)
 
     # ducking envelope from TTS activity
     activity = np.zeros(len(backing), dtype=np.float32)
     tts_mix = np.zeros_like(backing)
-    for path, start in zip(paths, placements):
+    for li, (path, start) in enumerate(zip(paths, placements)):
         seg, sr = sf.read(path, always_2d=True, dtype="float32")
         if sr != SR:
             # Piper voices are 22050 Hz; resample to the backing's 44100 Hz
@@ -178,6 +291,12 @@ def main():
         peak = np.max(np.abs(mono)) if len(mono) else 0.0
         if peak > 1e-6:
             mono = mono / peak * 1.0
+        if AUTOTUNE:
+            s0a = int(start * SR)
+            orig_seg = vocals_mono[s0a:s0a + len(mono)]
+            if len(orig_seg) < len(mono):
+                orig_seg = np.pad(orig_seg, (0, len(mono) - len(orig_seg)))
+            mono = autotune_line(mono, orig_seg, SR, f"line{li:02d}")
         s0 = int(start * SR)
         s1 = min(len(backing), s0 + len(mono))
         if s1 <= s0:
@@ -196,10 +315,10 @@ def main():
 
     env = box_smooth(activity, int(0.8 * SR))
     env = np.clip(env * 2.2, 0.0, 1.0).astype(np.float32)
-    gain = (1.0 - 0.93 * env).astype(np.float32)
-    # Voice-first balance: backing at half level, ducked to ~7% under speech,
-    # so the Russian voice sits clearly on top instead of being buried.
-    mix = backing * 0.5 * gain[:, None] + tts_mix * 1.15
+    gain = (1.0 - 0.88 * env).astype(np.float32)
+    # Balanced v3: backing at 0.6, ducked to 12% under speech; voice forward
+    # so words stay clear without completely burying the melody.
+    mix = backing * 0.6 * gain[:, None] + tts_mix * 1.05
 
     peak = np.max(np.abs(mix))
     if peak > 0.99:

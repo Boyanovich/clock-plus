@@ -39,7 +39,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip setuptools wheel
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0
-          pip install demucs piper-tts soundfile numpy scipy
+          pip install demucs piper-tts soundfile numpy scipy librosa
 
       - name: Download Piper voice (ru_RU-irina-medium)
         run: |
@@ -58,6 +58,7 @@ jobs:
         env:
           SONG_DIR: ${{ github.workspace }}/song
           TARGET_DURATION: "309.2"
+          AUTOTUNE: "1"
         run: |
           set -o pipefail
           python "$GITHUB_WORKSPACE/song/tts_mix.py" 2>&1 | tee "$GITHUB_WORKSPACE/song/out/gen.log"
