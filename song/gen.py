@@ -310,11 +310,17 @@ print(f"diffusion: {time.time() - t0:.1f}s", flush=True)
 
 # Free the diffusion model (peak ~9 GB) before VAE decoding to reduce
 # peak memory; the VAE decoder needs its own (smaller) footprint.
+# Also drop the bound method _orig_forward, which still holds a
+# reference to cfm.transformer.
 del cfm
+try:
+    del _orig_forward
+except UnboundLocalError:
+    pass
 gc.collect()
 import resource as _res  # noqa: E402
 print(
-    f"after del cfm: rss {_res.getrusage(_res.RUSAGE_SELF).ru_maxrss/1024.0:.0f}MB",
+    f"after del cfm: rss {int(_res.getrusage(_res.RUSAGE_SELF).ru_maxrss/1024.0)}MB",
     flush=True,
 )
 
