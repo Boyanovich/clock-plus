@@ -11,7 +11,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
 
@@ -28,40 +28,34 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p song/voice song/out
+          mkdir -p song/out
           curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
             "https://api.github.com/repos/${{ github.repository }}/releases/assets/892821337" \
             -o song/original.mp3
           ls -lh song/original.mp3
           ffprobe -v error -show_entries format=duration -of csv=p=0 song/original.mp3
 
+      - name: Clone ACE-Step 1.5
+        run: git clone --depth 1 https://github.com/ACE-Music/ACE-Step-1.5.git ace
+
       - name: Install Python deps
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0
-          pip install demucs piper-tts soundfile numpy scipy librosa
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0
+          pip install "transformers>=4.51,<4.58" diffusers safetensors soundfile scipy \
+            loguru einops accelerate numba vector-quantize-pytorch toml modelscope \
+            faster-whisper mutagen
 
-      - name: Download Piper voice (ru_RU-irina-medium)
-        run: |
-          cd song/voice
-          curl -sL -O "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/irina/medium/ru_RU-irina-medium.onnx"
-          curl -sL -O "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/irina/medium/ru_RU-irina-medium.onnx.json"
-          ls -lh
-
-      - name: Separate stems (Demucs)
-        run: |
-          set -o pipefail
-          python -m demucs -n htdemucs --two-stems=vocals -o song/stems song/original.mp3 2>&1 | tee song/out/demucs.log
-          ls -lh song/stems/htdemucs/original/
-
-      - name: TTS mix
+      - name: ACE-Step cover (test 60s -> verify -> full)
         env:
+          ACE_DIR: ${{ github.workspace }}/ace
           SONG_DIR: ${{ github.workspace }}/song
           TARGET_DURATION: "309.2"
-          AUTOTUNE: "1"
+          COVER_STRENGTH: "0.85"
+          TEST_THRESHOLD: "0.30"
         run: |
           set -o pipefail
-          python "$GITHUB_WORKSPACE/song/tts_mix.py" 2>&1 | tee "$GITHUB_WORKSPACE/song/out/gen.log"
+          python "$GITHUB_WORKSPACE/song/ace_cover.py" 2>&1 | tee "$GITHUB_WORKSPACE/song/out/gen.log"
 
       - name: Upload artifact
         if: always()
