@@ -1,0 +1,67 @@
+name: song-gen
+
+on:
+  push:
+    branches: [ song-gen ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg
+          espeak-ng --version | head -1
+          ls -la /usr/lib/x86_64-linux-gnu/libespeak* || true
+
+      - name: Clone DiffRhythm
+        run: git clone --depth 1 https://github.com/ASLP-lab/DiffRhythm.git dr
+
+      - name: Install Python deps
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0
+          pip install "numpy==2.2.6" "accelerate==1.4.0" "torchdiffeq==0.2.5" \
+            "x-transformers==2.1.2" "transformers==4.49.0" "librosa==0.10.2.post1" \
+            "ema-pytorch==0.7.7" "muq==0.1.0" "mutagen==1.47.0" \
+            "pykakasi==2.3.0" "jieba==0.42.1" "cn2an==0.5.23" "pypinyin==0.53.0" \
+            "onnxruntime" "Unidecode==1.3.8" "phonemizer==3.3.0" "inflect==7.5.0" \
+            "py3langid" "soundfile" "safetensors" "einops" "scipy" "tqdm" "x-clip"
+
+      - name: Sanity checks
+        run: |
+          mkdir -p song/out
+          python -c "import torch, torchaudio, torchvision, transformers, muq, librosa, einops, soundfile, mutagen; print('imports ok', torch.__version__)"
+          echo -n "espeak test: "
+          espeak-ng -v ru --ipa -q "Мы простые русские девчонки" | head -c 300; echo
+          cd dr && python -c "import sys; sys.path.insert(0,'.'); sys.path.insert(0,'infer'); import infer_utils; print('infer_utils ok')"
+
+      - name: Generate
+        env:
+          DIFFRHYTHM_STEPS: "16"
+          DIFFRHYTHM_SEED: "42"
+          SONG_DIR: ${{ github.workspace }}/song
+        run: |
+          cd dr
+          python "$GITHUB_WORKSPACE/song/gen.py" 2>&1 | tee "$GITHUB_WORKSPACE/song/out/gen.log"
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: song-output
+          path: song/out/
+          retention-days: 7
+          if-no-files-found: ignore
