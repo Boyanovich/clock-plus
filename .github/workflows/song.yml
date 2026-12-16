@@ -50,6 +50,7 @@ jobs:
 
       - name: Separate stems (Demucs)
         run: |
+          set -o pipefail
           python -m demucs -n htdemucs --two-stems=vocals -o song/stems song/original.mp3 2>&1 | tee song/out/demucs.log
           ls -lh song/stems/htdemucs/original/
 
@@ -58,6 +59,7 @@ jobs:
           SONG_DIR: ${{ github.workspace }}/song
           TARGET_DURATION: "309.2"
         run: |
+          set -o pipefail
           python "$GITHUB_WORKSPACE/song/tts_mix.py" 2>&1 | tee "$GITHUB_WORKSPACE/song/out/gen.log"
 
       - name: Upload artifact

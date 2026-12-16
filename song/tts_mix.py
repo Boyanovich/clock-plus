@@ -168,7 +168,12 @@ def main():
     tts_mix = np.zeros_like(backing)
     for path, start in zip(paths, placements):
         seg, sr = sf.read(path, always_2d=True, dtype="float32")
-        assert sr == SR, f"tts sr={sr}"
+        if sr != SR:
+            # Piper voices are 22050 Hz; resample to the backing's 44100 Hz
+            from math import gcd
+            from scipy.signal import resample_poly
+            g = gcd(SR, sr)
+            seg = resample_poly(seg, SR // g, sr // g, axis=0).astype(np.float32)
         mono = seg.mean(axis=1)
         peak = np.max(np.abs(mono)) if len(mono) else 0.0
         if peak > 1e-6:
