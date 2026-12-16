@@ -177,7 +177,7 @@ def main():
         mono = seg.mean(axis=1)
         peak = np.max(np.abs(mono)) if len(mono) else 0.0
         if peak > 1e-6:
-            mono = mono / peak * 0.85
+            mono = mono / peak * 1.0
         s0 = int(start * SR)
         s1 = min(len(backing), s0 + len(mono))
         if s1 <= s0:
@@ -194,10 +194,12 @@ def main():
         tts_mix[s0:s1, 1] += chunk
         activity[s0:s1] = 1.0
 
-    env = box_smooth(activity, int(0.5 * SR))
-    env = np.clip(env * 1.6, 0.0, 1.0).astype(np.float32)
-    gain = (1.0 - 0.72 * env).astype(np.float32)
-    mix = backing * gain[:, None] + tts_mix
+    env = box_smooth(activity, int(0.8 * SR))
+    env = np.clip(env * 2.2, 0.0, 1.0).astype(np.float32)
+    gain = (1.0 - 0.93 * env).astype(np.float32)
+    # Voice-first balance: backing at half level, ducked to ~7% under speech,
+    # so the Russian voice sits clearly on top instead of being buried.
+    mix = backing * 0.5 * gain[:, None] + tts_mix * 1.15
 
     peak = np.max(np.abs(mix))
     if peak > 0.99:
