@@ -51,11 +51,10 @@ jobs:
           TARGET_DURATION: "309.2"
           COVER_STRENGTH: "0.85"
           TEST_THRESHOLD: "0.30"
-          ACESTEP_GENERATION_TIMEOUT: "7200"
-          SKIP_TEST: "1"
+          ACESTEP_GENERATION_TIMEOUT: "1800"
         run: |
           set -o pipefail
-          python "$GITHUB_WORKSPACE/song/ace_cover.py" 2>&1 | tee "$GITHUB_WORKSPACE/song/out/gen.log"
+          python "$GITHUB_WORKSPACE/song/ace_chunks.py" 2>&1 | tee "$GITHUB_WORKSPACE/song/out/gen.log"
 
       - name: Upload artifact
         if: always()
