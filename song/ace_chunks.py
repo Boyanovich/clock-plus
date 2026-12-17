@@ -27,7 +27,9 @@ sys.path.insert(0, ACE_DIR)
 os.makedirs(OUT_DIR, exist_ok=True)
 
 TARGET_DURATION = float(os.environ.get("TARGET_DURATION", "309.2"))
-COVER_STRENGTH = float(os.environ.get("COVER_STRENGTH", "0.85"))
+COVER_STRENGTH = float(os.environ.get("COVER_STRENGTH", "1.0"))
+COVER_NOISE = float(os.environ.get("COVER_NOISE", "0.75"))
+MODE = os.environ.get("MODE", "full")
 CAPTION = os.environ.get(
     "ACE_CAPTION",
     "energetic Russian pop dance song, clear female vocal singing Russian lyrics, "
@@ -93,6 +95,7 @@ def run_cover(handler, src, lyrics, tag):
         guidance_scale=7.0,
         seed=42,
         audio_cover_strength=COVER_STRENGTH,
+        cover_noise_strength=COVER_NOISE,
         thinking=False,
         use_cot_metas=False,
         use_cot_caption=False,
@@ -195,6 +198,27 @@ def main():
     print(f"init ({time.time()-t0:.1f}s): ok={ok}", flush=True)
     if not ok:
         raise SystemExit(f"init failed: {status}")
+
+    if MODE == "test1":
+        src = slice_audio(bounds[0], bounds[1], 0)
+        mp3 = run_cover(handler, src, "\n".join(sections[0]), "chunk0")
+        text, recall = transcribe(mp3, sections[0])
+        # melody similarity: chroma correlation source vs output
+        import librosa
+        def chroma(path):
+            y, _sr = librosa.load(path, sr=22050, mono=True)
+            return librosa.feature.chroma_cqt(y=y, sr=22050, hop_length=4096)
+        c_src = chroma(src)
+        c_out = chroma(mp3)
+        n = min(c_src.shape[1], c_out.shape[1])
+        corr = float(np.corrcoef(c_src[:, :n].ravel(), c_out[:, :n].ravel())[0, 1])
+        print(f"TEST1_METRICS cover_noise={COVER_NOISE} cover_strength={COVER_STRENGTH} chroma_corr={corr:.3f} recall={recall:.3f}", flush=True)
+        print(f"TEST1_TRANSCRIPT: {text}", flush=True)
+        with open(os.path.join(OUT_DIR, "info.txt"), "w", encoding="utf-8") as f:
+            f.write(f"mode=test1\ncover_noise={COVER_NOISE}\ncover_strength={COVER_STRENGTH}\n")
+            f.write(f"chroma_corr={corr:.3f}\nrecall={recall:.3f}\ntranscript={text}\n")
+        print("DONE", flush=True)
+        return
 
     chunk_wavs = []
     for i, sec in enumerate(sections):
