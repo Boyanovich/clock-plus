@@ -1,8 +1,6 @@
 name: song-gen
 
 on:
-  push:
-    branches: [ song-gen ]
   workflow_dispatch:
 
 permissions:
