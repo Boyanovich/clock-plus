@@ -32,7 +32,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
-            "https://api.github.com/repos/${{ github.repository }}/releases/assets/893451486" \
+            "https://api.github.com/repos/${{ github.repository }}/releases/assets/892821337" \
             -o input.mp3
           ls -lh input.mp3
           ffprobe -v error -show_entries format=duration -of csv=p=0 input.mp3
