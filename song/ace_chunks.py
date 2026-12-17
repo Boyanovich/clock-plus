@@ -91,7 +91,7 @@ def run_cover(handler, src, lyrics, tag):
         lyrics=tag_name + "\n" + lyrics,
         vocal_language="ru",
         duration=-1,
-        inference_steps=8,
+        inference_steps=int(os.environ.get("INFER_STEPS", "8")),
         guidance_scale=7.0,
         seed=42,
         audio_cover_strength=COVER_STRENGTH,
